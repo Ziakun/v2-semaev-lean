@@ -4,7 +4,7 @@
 
 Oleg Ziakun · Preprint dated 13 December 2026 · Section 12
 
-The accompanying PDF has SHA-256 `1dcf0a2abbc4038bc14e10197dbc518abe59bcdcc682e152a481bdc28ceb5746`.
+The accompanying PDF has SHA-256 `caebcb600dd0842d22a88db8a875dbd68ceec8aa6329b3001fb872d9199d5f64`.
 
 ## Reading the sources
 
@@ -24,7 +24,7 @@ This is a reconstruction of the preprint's supplement from the earliest preserve
 
 The cumulative audit target and proofs added after the preprint are excluded. The only edits to the snapshot's Lake configuration remove that target from the default list and library definitions. This README, the filtered index and the checksum list were prepared for this distribution.
 
-The paper cites [T4, Theorem 1](https://github.com/Ziakun/t4-semaev-lean/blob/6fba42259c9d6b21fa5ad9deffef5dbfd7de7acd/docs/T4Paper.tex). The code derives from the [T4 source snapshot](https://github.com/Ziakun/t4-semaev-lean/tree/532d4233164158692e718aed01cecd6554fdef5f). The [extraction record](provenance/extract.json) documents four excerpts, including one change from `letI` to `let`. The [source inventory](provenance/selected_sources.tsv) includes 46 complete modules and two additional source files used for excerpts. No separate T4 checkout is needed.
+The paper cites [T4, Theorem 1](https://raw.githubusercontent.com/Ziakun/t4-semaev-lean/6fba42259c9d6b21fa5ad9deffef5dbfd7de7acd/docs/T4%20Paper.pdf). The code derives from the [T4 source snapshot](https://github.com/Ziakun/t4-semaev-lean/tree/532d4233164158692e718aed01cecd6554fdef5f). The [extraction record](provenance/extract.json) documents four excerpts, including one change from `letI` to `let`. The [source inventory](provenance/selected_sources.tsv) includes 46 complete modules and two additional source files used for excerpts. No separate T4 checkout is needed.
 
 ## Checking the package
 
