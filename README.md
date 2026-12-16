@@ -119,7 +119,7 @@ elliptic curve, three distinct points on this line add up to the zero
 point of the curve. There is **exactly one** solution in the prescribed
 order.
 
-Our [earlier paper, T4](https://github.com/Ziakun/t4-semaev-lean), bounds
+Our [earlier paper, T4](https://hexagonmath.org/2612.02823v1), bounds
 the number of solutions by twice the valuation. The result was 25, so
 the valuation is 2 and T4 allows up to **four** solutions.
 
