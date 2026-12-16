@@ -2,7 +2,7 @@
 
 **Oleg Ziakun · V2 · Preprint dated 13 December 2026**
 
-[Read the paper](publication_original/V2Paper.pdf) · [LaTeX source](publication_original/V2Paper.tex) · [Proof supplement](supplement/README.md) · [Finite checks](supplement/checks/README.md)
+[Read the paper](docs/V2%20Paper.pdf) · [LaTeX source](docs/V2Paper.tex) · [Proof supplement](supplement/README.md) · [Finite checks](supplement/checks/README.md)
 
 The paper asks how much information about valuations of Semaev summation polynomials can be recovered from congruences in just three and four variables. For elliptic curves with good reduction over finite extensions of $\mathbb{Q}_p$ at odd primes, two such relations at one precision determine the entire family of capped valuations up to a single isometry. The paper also studies first moments and local multiplicities.
 
@@ -18,4 +18,4 @@ $$
 
 For example, with four branch positions and at least one other position, a single representation gives a distinct one by simultaneous negation. Then $R\ge 2$, so $v_p(N)\ge 8$. See [the Lean statement](supplement/Solution.lean).
 
-Section 12 describes the scope of the formal proofs and computations. Only selected results have Lean proofs. The [manuscript](publication_original/README.md) and [code](supplement/NOTICE) have separate licensing terms.
+Section 12 describes the scope of the formal proofs and computations. Only selected results have Lean proofs. The [manuscript](docs/V2%20Paper.pdf) and [code](supplement/NOTICE) have separate licensing terms.
