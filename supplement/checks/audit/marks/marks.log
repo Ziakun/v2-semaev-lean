@@ -1,0 +1,10 @@
+p=3 e=2 | h=1,...,8 | graph=End=prediction (checked per level)
+f=1 a=1 | 1 2 3 4 5 6 6 6
+f=1 a=2 | 1 2 3 4 6 8 9 10
+f=1 a=3 | 1 2 3 4 6 8 10 12
+f=2 a=1 | 1 2 3 5 6 7 7 7
+f=2 a=2 | 1 2 3 6 8 11 12 13
+f=2 a=3 | 1 2 3 6 8 12 14 17
+Totals: tests=48 vertices=2264208 edges=47979468 orbits=279
+All normal forms distinct per case. All orbit cardinalities agree.
+OK

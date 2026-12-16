@@ -1,0 +1,5 @@
+Conditional residue multisets: 690
+All multiset-cap comparisons: 2340
+Active multiset-cap comparisons: 1002 with coincident lower/upper: 756
+Mean rows: 90 ordered tuples at top levels: 2239684728
+Quartic Sylvester valuations match support and all predicted cap bounds. Uncapped values are predictions, also recovered by independent summation over residue patterns.

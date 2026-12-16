@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this formal supplement and the accompanying manuscript."
+type: software
+title: "Finite tests for valuations of summation polynomials over local fields"
+version: "1.0.0"
+authors:
+  - family-names: Ziakun
+    given-names: Oleg
+license: Apache-2.0
+keywords:
+  - elliptic curves
+  - summation polynomials
+  - local fields
+  - Lean

@@ -1,0 +1,9 @@
+p 5 f 1 {'S4': 36, 'ordinary_depth': 28, 'models': 9, 'deeper': 8, 'cutoffs': 2}
+p 7 f 1 {'S4': 90, 'ordinary_depth': 144, 'models': 30, 'deeper': 36, 'cutoffs': 6, 'S3': 90}
+p 11 f 1 {'S4': 300, 'ordinary_depth': 500, 'models': 60, 'deeper': 100, 'cutoffs': 10, 'S3': 300}
+p 13 f 1 {'S4': 468, 'ordinary_depth': 396, 'models': 39, 'deeper': 72, 'cutoffs': 6}
+p 5 f 2 {'ordinary_depth': 208, 'models': 9, 'deeper': 8, 'cutoffs': 2, 'S3': 216}
+p 7 f 2 {'S4': 720, 'ordinary_depth': 1404, 'models': 30, 'deeper': 36, 'cutoffs': 6, 'S3': 720}
+p 17 f 1 {'S4': 960, 'ordinary_depth': 832, 'models': 60, 'deeper': 128, 'cutoffs': 8}
+p 19 f 1 {'S4': 1296, 'ordinary_depth': 2268, 'models': 144, 'deeper': 324, 'cutoffs': 18, 'S3': 1296}
+All checks passed {'S4': 3870, 'ordinary_depth': 5780, 'models': 381, 'deeper': 712, 'cutoffs': 58, 'S3': 2622}

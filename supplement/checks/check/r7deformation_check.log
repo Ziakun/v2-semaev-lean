@@ -1,0 +1,15 @@
+p 3 f 1 {'representatives': 2, 'weighted': 2, 'a=1': 2}
+p 3 f 2 {'representatives': 8, 'weighted': 8, 'a=1': 6, 'a=2': 2}
+p 3 f 3 {'representatives': 26, 'weighted': 26, 'a=2': 5, 'a=3': 3, 'a=1': 18}
+p 3 f 4 {'representatives': 80, 'weighted': 80, 'a=1': 54, 'a=2': 22, 'a=4': 4}
+p 3 f 5 {'representatives': 242, 'weighted': 242, 'a=1': 162, 'a=5': 15, 'a=3': 20, 'a=2': 45}
+p 5 f 1 {'representatives': 2, 'weighted': 3, 'a=1': 2}
+p 5 f 2 {'representatives': 12, 'weighted': 138, 'a=1': 9, 'a=2': 3}
+p 7 f 1 {'representatives': 2, 'weighted': 4, 'a=1': 2}
+p 7 f 2 {'representatives': 16, 'weighted': 368, 'a=1': 12, 'a=2': 4}
+p 11 f 1 {'representatives': 1, 'weighted': 5, 'a=1': 1}
+p 11 f 2 {'representatives': 23, 'weighted': 1380, 'a=1': 19, 'a=2': 4}
+p 13 f 1 {'representatives': 2, 'weighted': 12, 'a=1': 2}
+p 13 f 2 {'representatives': 28, 'weighted': 2296, 'a=2': 10, 'a=1': 18}
+p 5 f 3 {'representatives': 62, 'weighted': 3813, 'a=1': 59, 'a=3': 3}
+PASS {'representatives': 506, 'weighted': 8377, 'a=1': 366, 'a=2': 95, 'a=3': 26, 'a=4': 4, 'a=5': 15}

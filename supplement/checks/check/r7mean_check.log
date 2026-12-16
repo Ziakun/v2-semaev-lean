@@ -1,0 +1,7 @@
+prime field types 153 means matched 918
+extension fields [9, 25, 27, 49, 81, 121, 125]
+extension field types 119 means matched 714
+types total 272 mean comparisons n=3..8 1632
+independent n=2 check 272 independent n=3 check 272
+parity extrapolation checks 3808
+OK

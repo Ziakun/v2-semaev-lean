@@ -1,0 +1,66 @@
+elliptic-interval-sums (Lean 4.35.0 formalization)
+Copyright 2026 Diana Sulmone
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Vendored third-party code included in this package:
+
+* PrimeNumberTheoremAnd/IEANTN/ChebyshevStandalone.lean (and re-export shim
+  PrimeNumberTheoremAnd/IEANTN/Chebyshev.lean):
+  Adapted from AlexKontorovich/PrimeNumberTheoremAnd
+  (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd),
+  file PrimeNumberTheoremAnd/IEANTN/Chebyshev.lean at commit
+  471f10c8164d59ed782680c5cd5d884e632e43c9, Apache License, Version 2.0.
+  Modifications: removed LeanCert (`native_decide` numeric checker),
+  LogTables, SecondaryDefinitions, and blueprint metadata; replaced LogTables
+  inequalities with pure-Mathlib `Real.log` proofs; and added asymptotic
+  corollaries `psi_lower_092`, `psi_upper_111`, and `dyadic_prime_count_lower`
+  so all results depend strictly on standard Lean axioms
+  `[propext, Classical.choice, Quot.sound]`.
+
+* EllipticCoverage/M4Torsion/QbarQuadraticTorsion.lean includes the 3-line
+  Mathlib helper `ideal_absNorm_eq_natCard` (backported from Mathlib
+  `Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean` at commit
+  fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Apache License, Version 2.0).
+
+* Submission/CubefreeBurgess.lean: thin wrapper assembling
+  `cubefree_charSum_all_k` from the Apache-2.0 Linnik/Burgess formalization in
+  SkidanovAlex/leaneval-deepseek (see below).
+
+External Apache-2.0 dependencies pinned in lakefile.toml / verification cache
+(not bundled in this directory):
+
+* Lean 4 (`leanprover/lean4:v4.35.0`) and Mathlib 4
+  (https://github.com/leanprover-community/mathlib4, commit
+  56a005855ea17e0b0958f73ec801ae140b0a1679), Apache License, Version 2.0.
+
+* ccdn-dimension-growth (Jason Davies,
+  https://github.com/jasondavies/ccdn-dimension-growth, commit
+  70b1c222cafbfd1631b8656b51a3f516b8768015), Apache License, Version 2.0.
+  Provides `CCDN.*`, `ArithmeticHeights.*` (vendored from
+  rwst/Subspace-Theorems by Ralf Stephan, commit
+  09835cb23557ae5ae0cf55a9c4ab9055f5d60338, Apache-2.0), and `Mertens`
+  (adapted from AlexKontorovich/PrimeNumberTheoremAnd, commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0).
+
+* TauCeti (The Tau Ceti contributors,
+  https://github.com/TauCetiProject/TauCeti, commit
+  f0db0fdb27211d37c49fc67c79c7c23115698d2f), Apache License, Version 2.0.
+  Provides `TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound`
+  (`WeierstrassCurve.hasse_bound`),
+  `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction`,
+  `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange`, and
+  `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure`.
+  Note: the Lean v4.35.0 / Mathlib 56a00585 verification build used the
+  Apache-2.0 Lean 4.35.0 compatibility snapshot of TauCeti published in
+  AxiomMath/LeanEval-solutions
+  (https://github.com/AxiomMath/LeanEval-solutions, commit
+  0d9be0a3aaad5d3c5479e7ea883224f9e040e07c, Apache License, Version 2.0).
+
+* leaneval-deepseek `linnik/` (Alex Skidanov,
+  https://github.com/SkidanovAlex/leaneval-deepseek, commit
+  896822d055dbaee35de1ca04cf46c2bf203000c9), Apache License, Version 2.0.
+  Provides `Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow`
+  and the 135-file cubefree Burgess character-sum closure wrapped in
+  `Submission.CubefreeBurgess` (1 file patched by 20 lines for Lean 4.35.0 /
+  Mathlib 56a00585 `X_pow_mul_sub_C_irreducible` API compatibility).

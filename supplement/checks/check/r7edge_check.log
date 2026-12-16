@@ -1,0 +1,9 @@
+p 3 {'levels': 63, 'orbit_masses': 563}
+p 5 {'levels': 105, 'orbit_masses': 1499}
+p 7 {'levels': 147, 'orbit_masses': 2883}
+p 11 {'levels': 79, 'orbit_masses': 1343}
+p 13 {'levels': 93, 'orbit_masses': 1847}
+p 17 {'levels': 121, 'orbit_masses': 3095}
+p 19 {'levels': 135, 'orbit_masses': 3839}
+Cases 33 levels 743 orbit masses 15069 largest module 40719650536770402158027668023741838154439017548035383728392970453253598013240498968966127955259475305067793295352047892473338743
+PASS

@@ -1,0 +1,4 @@
+p 3 through n 7 {'models': 18, 'polynomials': 1440, 'slices': 4320, 'roots': 2112, 'branch_roots': 330, 'nonrational_roots': 1278}
+p 5 through n 6 {'models': 20, 'polynomials': 4920, 'slices': 24600, 'roots': 7896, 'nonrational_roots': 5163, 'branch_roots': 1016}
+p 7 through n 6 {'models': 42, 'polynomials': 32928, 'slices': 230496, 'roots': 55778, 'branch_roots': 5682, 'nonrational_roots': 38674}
+PASS {'models': 80, 'polynomials': 39288, 'slices': 259416, 'roots': 65786, 'branch_roots': 7028, 'nonrational_roots': 45115}

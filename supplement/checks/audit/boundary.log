@@ -1,0 +1,16 @@
+p, sign, A, B, rows 3 -1 1 1 27
+capped mark counts by h: [1, 2, 3, 4, 5, 6]
+coefficient sharpness: (('010', (4, 6)), ('011', (3, 5)))
+orbits and weights: [((1, 4), 12), ((1, 5), 4), ((1, 6), 2), ((2, 4), 6), ((3, 5), 2), ((4, 6), 1)]
+p, sign, A, B, rows 3 1 1 1 27
+capped mark counts by h: [1, 2, 3, 3, 3, 3]
+coefficient sharpness: (('012', (2, 0)), ('020', (3, 0)))
+orbits and weights: [((1, 0), 18), ((2, 0), 6), ((3, 0), 3)]
+p, sign, A, B, rows 5 -1 1 0 3125
+capped mark counts by h: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+coefficient sharpness: (('00020', (6, 10)), ('00021', (5, 9)))
+orbits and weights: [((1, 6), 2000), ((1, 7), 400), ((1, 8), 80), ((1, 9), 16), ((1, 10), 4), ((2, 6), 500), ((3, 7), 100), ((4, 8), 20), ((5, 9), 4), ((6, 10), 1)]
+p, sign, A, B, rows 5 1 1 0 3125
+capped mark counts by h: [1, 2, 3, 4, 5, 5, 5, 5, 5, 5]
+coefficient sharpness: (('00024', (4, 0)), ('00030', (5, 0)))
+orbits and weights: [((1, 0), 2500), ((2, 0), 500), ((3, 0), 100), ((4, 0), 20), ((5, 0), 5)]

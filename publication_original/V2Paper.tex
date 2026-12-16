@@ -1,0 +1,1115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amsthm,amssymb,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.78]
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{1A374C}
+\definecolor{sea}{HTML}{006369}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Oleg Ziakun},pdftitle={Finite tests for valuations of summation polynomials over local fields}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.55em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Valuations of summation polynomials}}
+\fancyhead[R]{\small\textcolor{ink}{Oleg Ziakun}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{ex}[thm]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\de}{\operatorname{dep}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\widehat H}
+\newcommand{\ep}{\epsilon}
+\newcommand{\stir}[2]{\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{sea}PREPRINT \quad $\cdot$\quad 13 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries\color{ink}Finite tests for valuations of summation\\[3pt] polynomials over local fields}\\[12pt]
+{\large Oleg Ziakun}\\[3pt]
+\href{mailto:olegziakun@gmail.com}{\small olegziakun@gmail.com}
+\end{center}
+\begin{abstract}
+We study the local valuations of Semaev's summation polynomials on elliptic curves of good reduction. Over a finite extension of $\Q_p$ for odd $p$, two metric congruence relations in three and four variables determine, up to a single isometry, every valuation capped at the same precision. A finite level suffices even for the full family. Over $\Q_p$ the ternary relation modulo $p^2$ suffices. For fixed residue cardinality the mean ternary valuation determines all first moments on independent Haar inputs. For a nonzero value in every residue characteristic, twice the valuation is the integral length of the scheme of representations. We compute local and sectional multiplicities. For short integral models at primes $p>3$ the sharp inequality is formalised in Lean. A branch input guarantees attainment of the local multiplicity in its residue box. In unbranched boxes extra divisibility can be forced. We give exact thresholds in a cyclic family.
+\end{abstract}
+\noindent\small\textbf{2020 Mathematics Subject Classification.} 11G07, 11G20, 11S05, 14G20.\par
+\noindent\small\textbf{Keywords.} Summation polynomials, formal groups, Kummer structures, quadratic twists.\normalsize
+
+\section{The recognition problem}
+Fix a finite extension $K/\Q_p$ with odd $p$, uniformiser $\pi$, $v(\pi)=1$, $v(0)=\infty$, $e=v(p)$, $\OO=\OO_K$, and residue field $k=\F_q$, $q=p^f$. Write $r=(p-1)/2$. For a Weierstrass equation $E$ over $\OO$ of unit discriminant consider
+\[
+ V_{n,E}(\mathbf x)=v(S_{n,E}(\mathbf x)),\qquad \mathbf x\in\OO^n,\quad n\ge3.
+\]
+Section~\ref{depth} specifies the normalisation. Call two equations equivalent if some bijective isometry $\phi:\OO\to\OO$ satisfies
+\begin{equation}\label{all}
+ V_{n,E}(\mathbf x)=V_{n,E'}(\phi(x_1),\ldots,\phi(x_n))
+\end{equation}
+for every $n$ and every tuple. This includes repeated inputs and exact zeros. For $h\ge1$ let $\ZZ_{n,h}$ be the relation $S_n=0\bmod\pi^h$ on the quotient with distance measured by $\min(h,v(x-y))$. At $h=\infty$ use the exact zeros on $\OO$. Joint isomorphism always requires one bijective isometry in every position and every relation. The conclusion concerns existence. We do not require the resulting isometry to extend the particular witness at a finite level.
+
+On geometric points of the special fibre let $F$ act by the $q$-power Frobenius. Put
+\[
+ A=\ker(F-1),\quad B=\ker(F+1),\quad H=A\cap B=\bar E[2](k).
+\]
+These are the two groups of the curve and its quadratic twist over $k$, with their common two-torsion. Their orders $q+1-t,q+1+t$ are not both divisible by $p$. Set $a_E=\max(v_p(|A|),v_p(|B|))$.
+\begin{thm}[Finite recognition]\label{general}
+For two models, put $a=\max(a_E,a_{E'})$ and
+\[
+ b=1+\lfloor e/(p-1)\rfloor,\qquad m=\max(b,b-1+a),\qquad D=b+em .
+\]
+Equivalence is equivalent to joint isomorphism of $\ZZ_{3,\infty},\ZZ_{4,\infty}$, and also to joint isomorphism of $\ZZ_{3,8D},\ZZ_{4,8D}$. For ordinary reduction or $|H|\ne2$ the ternary relation alone suffices at $4D$ or at infinite precision. Replacing $a$ by $f$ is always allowed. Theorem~\ref{same} below improves the joint bound to $D+4$ for $q>3$ and $D+5$ for $q=3$.
+\end{thm}
+
+\begin{thm}[Optimal levels]\label{optimal}
+Suppose $e<p-1$. At every $h\ge1$ joint isomorphism of $\ZZ_{3,h},\ZZ_{4,h}$ is equivalent to the existence of a single isometry transporting all $\min(h,V_n)$ for $n\ge3$. Congruence of the coefficients modulo $\pi^{1+ef}$ implies equivalence, and this exponent is optimal. The least uniform joint test level for full equivalence is
+\[
+ \begin{cases}
+ e+5 & f=1,\quad e>r,\\
+ 1+ef &\text{otherwise}.
+ \end{cases}
+\]
+The ternary relation alone suffices at $1+ef$ if $e\le r$ or if $f$ is even and $p\equiv1\bmod4$. In the remaining cases even $V_3$ can be insufficient.
+\end{thm}
+In particular the ternary relation modulo $p^2$ is sufficient over every $\Q_p$ under consideration, and reduction modulo $p$ alone is insufficient in general. The first failure of the universal ternary assertion occurs already at $e=r+1$ for each odd prime. Section~\ref{boundary} gives the additional boundary results, including the change in the optimal ordinary levels when $K$ contains $\mu_p$.
+
+Equivalence preserves solution counts for every finite system of summation congruences, including systems with repeated or shared variables. Any specified constants must also be transported by the isometry. Reduce the isometry at the largest precision in the system. It also preserves joint distributions of these valuations on independent Haar inputs, since balls of each radius are permuted. Neither conclusion requires a field automorphism.
+
+Section~10 gives a second recognition result with much coarser input. For fixed $q$, put $s=(|H|-1)(|H|-2)$. For independent uniform abscissas we prove
+\[
+ q^2(q-1)\mathbb E[V_3]=q(q-1)+t^2+\frac{s q^2}{q^2+q+1}.
+\]
+This single number determines all $\mathbb E[V_n]$ by Theorem~\ref{global}. It can coincide for inequivalent ternary relations. The distinction separates the information in average orders of divisibility from that in the metric relations.
+
+\subsection{Related work}
+Semaev introduced the summation polynomials \cite{sem}. See also \cite{diem,ky}. For related bounds on heights and their use across primes see \cite[§3.4]{bc} and \cite[§3]{sj}. The signed product has a direct antecedent in \cite[Lemma 1]{saito}. Our starting depth identity, used in earlier working notes, is related to local height addition \cite[Appendix C, §18]{sil} and to valuations of elliptic nets \cite{aby}. We include the proof to settle specialisations. Theorem~1, equation~(1), of \cite{t4} already gives the bound $R\le 2V_n$ for prime fields of characteristic greater than three. We give the exact depth identity, the sharp dependence on the number of branch inputs and a second proof of the sharpened inequality in that prime-field setting. We use the signed product as an established identity. The additional step is to control its specialisation and the contribution of each branch.
+
+The ternary polynomial also occurs as the generalised Kontsevich polynomial \cite[§2.3, (8)--(10)]{bgr}, with the same elementary symmetric expression. For the Legendre case see \cite{kon} and \cite[Proposition~5.5]{efk}. These identifications concern the polynomial itself. The relations at finite precision introduce a separate issue. For $y^2=x^3-x$ we have $S_3(0,a,Y)=(aY+1)^2$ and $S_4(0,2,0,7)=5^4$. At levels $h=3,4$ there is no common $Y$ solving the two ternary congruences modulo $5^h$, since $-1/2$ and $-1/7$ differ modulo $25$. Thus simple composition of the two congruences does not give the quartic congruence.
+
+Reconstruction from a two-valued operation is classical in this setting \cite{cf,bvg}. The given data here omit the origin, combine different groups, and can consist of one congruence level only. The local ingredients include the structure of ordinary deformations \cite{tate,katz,dw}. Pagano \cite{pagano} investigates orbits in filtered modules via jump sets. Our boundary problem concerns a marked relation modulo a multiple of the formal group, as detected on the abscissa quotient. For the enumeration we use Waterhouse \cite{water}, compare Lenstra \cite{len}, and adapt the method of Farashahi and Shparlinski \cite{fs} for a single group to the simultaneous pair and its lift weights.
+\section{The depth identity}\label{depth}
+Completing the square preserves the abscissa. Write $y^2=g(x)=x^3+A_2x^2+A_4x+A_6$. The integral normalisation in these coordinates is
+\begin{align*}
+ S_2(u,v)&=v-u,\\
+ S_3(u,v,w)&=(uv+uw+vw-A_4)^2-4(u+v+w+A_2)(uvw+A_6),\\
+ S_n&=\Res_Y(S_{n-1}(x_1,\ldots,x_{n-2},Y),S_3(Y,x_{n-1},x_n)).
+\end{align*}
+The Sylvester degrees are $2^{n-3}$ and $2$ even if a specialisation lowers a degree. We extend $v$ with the same normalisation. Put $\de(O)=\infty$, and otherwise $\de(P)=\max(0,-v(x(P))/2)$. At positive depth this is the valuation of the odd local parameter $z=-x/y$.
+
+\begin{prop}
+For points above integral abscissas over any finite extension one has
+\begin{align}
+ v(x(P)-x(Q))&=\de(P-Q)+\de(P+Q),\label{pair}\\
+ V_n(\mathbf x)&=\sum_{\sigma_1=1}\de\Big(\sum_{i=1}^n\sigma_iP_i\Big),\quad \sigma_i\in\{\pm1\}.\label{dep}
+\end{align}
+\end{prop}
+\begin{proof}
+On $E\times E$ the divisor of the difference of abscissas is the sum of the diagonal and the inverse graph minus the two coordinate poles, each of order two. The graphs have generic multiplicity one by separability. There is no vertical term since the function is nonzero generically on the special fibre.
+
+At a generic tuple put $U_\tau=\sum_{i<n}\tau_iP_i$. We have
+\[
+ S_n=S_{n-1}(x_1,\ldots,x_{n-1})^2\prod_{\tau_1=1}(x(P_n)-x(U_\tau)).
+\]
+For three inputs use the two chord slopes for $P_1\pm P_2$. For the induction, each root $x(U)$ of the first polynomial in the resultant produces two roots $x(U\pm P_{n-1})$ in the last variable. The factors $(x(U)-x_{n-1})^2$ together with the preceding squared leading coefficient give $S_{n-1}^2$.
+
+Pull the difference divisor back by the smooth maps $(U_\tau,P_n)$ on the product of curves and restrict to the affine parts. Starting at $S_2$, the negative terms at $U_\tau=O$ cancel with the preceding squared polynomial. More explicitly, this is an induction on the smooth relative product of the affine parts over $\OO$. Each sum map is smooth as it is a projection after a group automorphism on the full product. The pullback of $O$ is an effective Cartier divisor with equation given by the pulled-back parameter near every point on its support. The functions being compared have equal divisors on the regular local ring at a special-fibre point and hence differ by a local unit. These identities persist after arbitrary finite base change and evaluation on integral sections, even if some sections lie in several such divisors. We obtain the sum of the divisors $\sum\sigma_iP_i=O$ with first sign positive. At the reduction of our tuple a local equation is thus a unit times the product of parameters of the sums reducing to $O$. Evaluating proves both formulas without dividing by any intermediate value.
+\end{proof}
+
+\paragraph{Relation to local heights.}
+For good reduction one can also derive \eqref{dep} from established formulas. For the local height normalised to give $\de$ at good reduction the quasi-parallelogram law reads
+\[
+ v(x(U)-x(P))=\de(U+P)+\de(U-P)-2\de(U)-2\de(P).
+\]
+See \cite[Ch.~VI]{sil2} and the review in \cite[§2]{au}. In the signed product of \cite[Lemma~1]{saito}, or in the rational-function version just proved, this cancels $2V_{n-1}$ by induction since $\de(P_n)=0$. Work first away from all partial signed zero sums. Over a fixed finite extension containing the points this open locus is dense in the local topology on integral tuples of points. Indeed a forbidden signed sum excludes at most one choice of its last point once the preceding points are fixed, and each sufficiently small point disc is infinite. The identity extends by continuity into $[0,\infty]$ since the depth tends to infinity at $O$ and only nonnegative terms remain. We therefore regard the depth formula as a consequence of the signed product and classical height theory. The divisor argument also handles specialisation directly.
+
+A sign label in \eqref{dep} is active if the sum reduces to $O$. If $l$ abscissas reduce to branch values, each geometric solution gives $2^l$ sign vectors before quotienting by global negation. Positive depths are at least one without branches and at least $1/2$ otherwise, by the extensions below. For the rational count $R$ of ordered point tuples this implies
+\begin{equation}\label{V2}
+ \max(2,2^l)R\le4V_n .
+\end{equation}
+Counts use actual points, including just one choice at a point of order two. 
+\begin{cor}[Sharpness for each number of branch inputs]\label{sharp}
+If $R>0$ and $V_n$ is finite, equality in \eqref{V2} holds precisely when every active depth is one for $l=0$, or every active depth is $1/2$ for $l>0$. For every $n\ge3$ and $0\le l\le n$ other than $l=n-1$, the coefficient in \eqref{V2} is sharp already for integer inputs over a prime field. For $l=n-1$ there is no representation.
+\end{cor}
+\begin{proof}
+For $R>0$ all residual points over the inputs are rational. There are $2^{l-1}R$ active sign orbits, so equality is exactly as claimed. A single nonbranch term cannot cancel a sum in $H$.
+
+For $l=0$ take $y^2=x^3+1$, $p=7$, and inputs $(7,0,\ldots,0)$. The point $(0,1)$ has order three in characteristic zero by its tangent. A sum of $n$ signs can be divisible by three for every $n\ge3$, using zero or three as sum. Every active signed sum with all coordinates zero vanishes exactly. Perturbing the first abscissa by seven changes the corresponding point by depth one by \eqref{pair}. Replacing seven by $7^j$ gives all these depths equal to $j$, producing strict cases as well.
+
+For $l>0$ use $y^2=x^3-x$ at $p=11$. All three branch points are rational and the group has order twelve, by cancellation between $x$ and $-x$ in the character sum. Choose a point of order three. For $m=n-l\ge2$ take $m$ signed copies summing to zero, and add the sum of the $l$ chosen nonzero branch points to one copy. This leaves it nonbranch and gives a zero sum in total. For $m=0$ take pairs of equal branches, using also the three distinct branches once if $l$ is odd. Lift all branch inputs to the exact roots except one, perturbed by eleven, and take any integer representatives of the other inputs. The perturbed point differs from the order-two lift by depth $1/2$ by \eqref{pair}. Every remaining term is unramified, so every active sum has exactly that depth.
+\end{proof}
+
+\subsection{A second proof over prime fields}
+We give the argument behind the formal verification. Let $p>3$ be good for a short integral equation with coefficients $A,B$, let $x_i\in\Z$ and suppose $N=S_n(\mathbf x)\ne0$. Set $a=v_p(N)$. We may assume $R>0$. Fix a reference point over each residue abscissa. Write $k'$ for the number of branch inputs in the tail $2,\ldots,n$.
+
+Perturb only the tail abscissas by multiples of $p^{a+1}$. They may be chosen so that the lifted tail points $P_i$ reduce to their reference points and their signed sums are pairwise distinct. Indeed there are infinitely many choices at each position, since each permitted integer abscissa admits a lift with the desired reduction, after changing sign if necessary. At each stage a new collision between opposite choices of the last sign specifies $[2]P_i$ in a finite set, which excludes only finitely many points. Collisions with equal last sign are excluded by induction. In particular no signed sum is $O$, by comparison with its negative.
+
+Keep exactly the signed sums reducing to either sign of the first reference point, counting modulo overall reversal. Their abscissas $b$ are distinct integral roots of the perturbed univariate slice. They satisfy $v_p(b-x_1)>0$. If $m$ is their number, $2m=2^{k'}R$, since each choice of the tail points in a representation determines the first point. Factoring out these monic linear factors over the valuation ring shows
+\[
+ a\ \ge\ \sum_b v_p(b-x_1).
+\]
+Indeed evaluation at $x_1$ retains order $a$ by the perturbation congruence.
+
+On any coordinate of the sums, Galois automorphisms act through finitely many commuting involutions, as each lifted point goes to itself or its negative. An element $u$ with this action and positive valuation has valuation at least $1/2$. To see this, successively replace $u$ by $u+\sigma u$ or $u-\sigma u$ for representatives of the finite action. At least one choice has the original norm because their sum is $2u$ and $2$ is a unit. This step makes the vector an eigenvector up to sign and retains all previous such relations by commutativity. The final square is fixed by Galois, so its positive valuation is at least one.
+
+This gives $v_p(b-x_1)\ge1/2$. If the first input is a branch, the ordinate $y$ above $b$ also has positive valuation and hence $v_p(y^2)\ge1$. Since $g(x_1)$ is divisible by $p$ and $g'(x_1)$ is a unit, the difference quotient of $g$ between $b$ and $x_1$ is a unit. Thus $v_p(b-x_1)\ge1$. In the first case with nonbranch head and $l\ge1$ we have $k'=l$, whereas a branch head gives $k'=l-1$. Both yield $2^l R\le4a$. When $l=0$, all chosen lifts are rational over $\Q_p$ by Hensel's lemma, giving $m\le a$ and $R\le2a$. This proof does not assume \eqref{dep}.
+
+\subsection{Variants}
+For a prescribed affine target $\bar Q$ append its abscissa as one more input. If $2\bar Q\ne O$, the new zero count is twice the count for $\bar Q$ by simultaneous negation. For $2\bar Q=O$ it equals that count. Use \eqref{V2} with the new branch number and a nonzero specialised value. Over number fields the same reasoning applies at each finite place of odd residue characteristic and good reduction with its own normalised valuation.
+
+The depth formula also works on the smooth locus of a minimal Weierstrass model at bad reduction for inputs specialising to smooth affine points. Indeed this locus is a smooth group scheme \cite{conrad} with geometrically integral special fibre. The divisor proof uses only that structure, the nonconstant separable abscissa and the two graphs, and hence applies unchanged. For odd residue characteristic the same bound follows with representations counted on the smooth locus. At a singular input the depth formula can fail. On $y^2=x^3+p^2$ for $p>3$ take $x=(0,0,1)$. Then $S_3=-4p^2$. The point $(0,p)$ has order three. The sum of its two signed copies is the origin or one of $(0,\pm p)$. Adding either lift above $1$ gives integral abscissa in all cases, since the nontrivial chords have unit denominator. Every final depth is zero.
+
+Even all the valuations up to isometry cannot specify which representations are rational. For a short equation with coefficients $a,b$ and a unit $d$ one has
+\[
+ S_n(d\mathbf x;d^2a,d^3b)=d^{(n-1)2^{n-2}}S_n(\mathbf x;a,b).
+\]
+This is weighted homogeneity. At $n=3$ it follows by inspection. In the resultant the two polynomial scalings contribute twice the preceding exponent and $4\cdot2^{n-3}$ respectively, while rescaling the eliminated variable subtracts $2\cdot2^{n-3}$. For $p=5$, $a=4$, $b=2$ and $d=2$ the two reductions have orders three and nine. The first has just $(3,\pm1)$ as affine points, giving $R=2$ at $(3,3,3)$. The second has no point above $6$ modulo five. Both valuations equal one, from the values $-515$ and $-8240$. Thus a metric equivalence of the entire family need not preserve even the primality of the group order.
+
+
+\section{Residue data and transport}
+Call a residue abscissa above nonzero $H$ a branch value. Each other residue abscissa belongs to just one of the two sides $A,B$.
+\begin{lem}\label{res}
+An isomorphism of $\ZZ_{3,h}$ at any positive integer or infinite level identifies the unordered pair $\{A,B\}$, including the orders of the elements on their respective sides. Conversely isomorphisms of matching groups can be chosen to agree on $H$.
+\end{lem}
+\begin{proof}
+The projection of the relation to $k$ is precisely the residual zero relation. An isometry induces an isometry of this quotient, since it preserves congruence modulo $\pi$. We need only this projection to the residue field, without assuming surjectivity of projection between arbitrary positive levels. Indeed a residual zero triple lies on one side. For $P\in A\setminus H$ and $Q\in B\setminus H$, $F(P+Q)=P-Q\ne\pm(P+Q)$, and likewise for $P-Q$. On a common side lift two oriented points over the unramified quadratic extension with their prescribed Frobenius signs by Hensel's lemma. At a branch take the unique order-two lift. The negative of their sum has integral $K$-abscissa since its reduction is affine, giving an exact lift.
+
+At level one the pair $x,x$ has no affine output precisely at a branch. In fact its possible projective outputs are $[O]$ and $[2P]$ for $x=x(P)$. Among nonbranch values, having an output partitions the inputs into the two sides, allowing an empty side. Adjoin the branch values and a symbol for $O$ on each side. The missing output $[O]$ occurs exactly on the affine diagonal. If one input is $[O]$, repeat the other output. Counting a singleton support twice recovers the operation
+\[
+  ([P],[Q])\longmapsto\{[P+Q],[P-Q]\},\qquad [P]=\{P,-P\}.
+\]
+Knowing $[O],[P]$, one successively deletes the previous output to recover every $[iP]$. This gives all orders. The group order is $|H|$ plus twice the number of nonbranch abscissas on the side. Order and exponent determine an abelian group of rank at most two, sufficient by elliptic torsion theory.
+
+Compatibility is automatic for $|H|\le2$. For full rational two-torsion write the two-primary part on one side as $C_{2^u}\times C_{2^v}$, $1\le u\le v$. Equal exponents allow every permutation of the three nonzero points. Otherwise the induced group is the stabiliser of the line $H\cap 2^u A$, since the shear $X\mapsto X+2^{v-u}Y$ on generators realises its nontrivial element. If both sides have distinguished lines, they are distinct. In fact $2P=2Q$ with $P\in A,Q\in B$ implies $P-Q\in H$, so $Q\in H$ and $2Q=O$. A common permutation matching all distinguished lines therefore exists and lifts on both sides.
+\end{proof}
+
+\subsection{The four characters}
+Choose a unit $\eta$ of nonsquare residue. Every quadratic extension lies in $M=K(\sqrt\eta,\sqrt\pi)$. For the four characters of $\operatorname{Gal}(M/K)$ put
+\[
+ G_\chi=\{P\in E(M):\gamma P=\chi(\gamma)P\ \forall\gamma\},
+\]
+\[
+ U_\chi=\ker(\text{reduction on }G_\chi),\quad U_\chi(d)=\{u\in U_\chi:\de(u)\ge d\}.
+\]
+Here $\chi$ takes values in $\{1,-1\}$, acting on the group by multiplication. The sign orbits of the $G_\chi\setminus U_\chi$, identifying their common points, give exactly $\OO$. Different groups meet in $\HH=E[2](K)$, which reduces isomorphically onto $H$ since two is a unit. The unramified groups reduce onto $A,B$. Inertia in a ramified direction negates the point while preserving its reduction, so the image is contained in $H$, and $G_\chi=\HH\oplus U_\chi$ there. If $H$ is trivial these two groups make no contribution.
+
+The parameter $z$ identifies the sets $U_\chi$ with positive-valuation elements on the lines having bases $1,\sqrt\eta,\sqrt\pi,\sqrt{\pi\eta}$. Their positive depths are integers in the first two cases and strict half-integers in the last two. At a fixed depth the two possible leading terms, after common scaling, lie on independent $k$-lines. Since formal addition is linear to first order,
+\begin{equation}\label{orth}
+ \de\Big(\sum_\chi u_\chi\Big)=\min_\chi\de(u_\chi),\quad u_\chi\in U_\chi.
+\end{equation}
+
+\begin{lem}[Transport]\label{transport}
+Filtered group isomorphisms of the contributing $G_\chi$ agreeing on $\HH$ give \eqref{all}. Independent permutations of the two unramified and the two ramified characters are allowed. Filtered isomorphisms modulo $U_\chi(h)$ give the corresponding conclusion with the valuations capped at $h$.
+\end{lem}
+\begin{proof}
+Group signed sums by character. Vanishing of the reduction means that the two unramified subtotals both reduce into $H$ and the four residues sum to zero there. Subtract the unique lifts in $\HH$ of those residues from the subtotals. These lifts sum to zero and \eqref{orth} applies. Thus every signed depth is preserved, up to the prescribed cap in the finite case. Equations \eqref{pair} and \eqref{dep} give the assertions. In the finite case choose any lifts for output representatives and reduce the abscissas modulo $\pi^h$. Equation~\eqref{pair} gives a well-defined isometric injection of the finite metric quotient, hence a bijection. Lift the latter by translations inside its final balls.
+\end{proof}
+
+The prime-to-$p$ residual subgroup lifts uniquely by étaleness. On the side carrying the nonzero cyclic residual $p$-part, let $P$ lift its generator, and put $N=p^{a_E}$. The extension over this cyclic part has a single defining relation relative to the kernel,
+\begin{equation}\label{mark}
+ [N]P=W\in U_\chi.
+\end{equation}
+Changing the lift changes the mark $W$ by $[N]U_\chi$. Changing the generator multiplies its class by a $p$-adic unit. Such scalar multiplication is a filtered automorphism.
+\section{Reconstruction at arbitrary ramification}
+Extend a given finite isometry to $\OO$ by translations inside the final balls. We may use exact zero tuples in either direction, obtaining target valuations at least the test level.
+
+\begin{lem}[Affine discs]\label{aff}
+A nonbranch residue point $Q$ with $2Q$ also nonbranch supplies, from $\ZZ_{3,h}$, a filtered isomorphism of its unramified kernel modulo depth $h$. For a generator of the residual $p$-part it carries the relation \eqref{mark}.
+\end{lem}
+\begin{proof}
+Use the discs of $P+u,2P+v$ for $P$ above $Q$. Use an oriented image $P'$ of $P$ and $2P'$ as origins on the target discs, which match by Lemma~\ref{res}. These coordinates are isometric by \eqref{pair}. On three nonbranch inputs at most one sign label is active, since two distinct labels can be oriented to differ in just one coordinate. Thus the coordinate maps satisfy $\beta(u+v)=\alpha(u)+\alpha(v)$ modulo depth $h$, with $\alpha(0)=0$. This proves additivity even if the discs coincide. For $Q$ of odd order $N$ propagate the abscissas of $iP$ up to $i=N-1$ by adding $P$. The outputs for opposite signs are distinguished by reduction since $2iQ,2Q\ne O$ at the required steps. On the last disc $x((N-1)P)=x(P-[N]P)$, proving the assertion.
+\end{proof}
+
+\begin{lem}[Lifting the quotient by signs]\label{fold}
+A bijection on sign orbits of finite abelian groups of odd order preserving zero and the unordered sum and difference operation lifts to an isomorphism. If orbit depths are preserved, the lift is filtered.
+\end{lem}
+\begin{proof}
+The trivial group is immediate. Fix $w\ne0$ and orient its image as $W$. Choose $g(x)$ in the image orbit so that $[x+w]$ maps to $[g(x)+W]$. For $x\ne0$ the two choices give distinct orbits by invertibility of 2. Deletion of the previous output gives $g(x+w)=g(x)+W$ and $g(-x)=-g(x)$. Apply the operation to $x+iw,y+iw$ for $i=0,1,2$. The image of $[x-y]$ belongs to each pair
+\[
+ \{[g(x)+g(y)+2iW],[g(x)-g(y)]\}.
+\]
+Three distinct elements cannot lie in one orbit. Thus the second member is the image of the difference. Delete it to obtain the orbit of the sum. Replacing $y$ by $y+w$ now fixes the orientation of the sum as well.
+\end{proof}
+
+\begin{lem}[Branch discs]\label{branch}
+If $|H|>1$, the joint test at $8D$ recovers the four filtered kernels modulo depth $D$ up to matching their directions. For $|H|=4$ the ternary test at $4D$ suffices.
+\end{lem}
+\begin{proof}
+For $T\in\HH\setminus\{O\}$ put $X_T(u)=x(T+u)$. Then
+\begin{equation}\label{dist}
+ v(X_T(u)-X_T(v))=\de(u-v)+\de(u+v).
+\end{equation}
+The centre $X_T(0)$ is recognised to precision $2D$. Indeed if it maps to $X_{T'}(u)$, take the inverse image of $X_{T'}(3u)$ completing three copies of the latter centre image. The source valuation equals four times the order of the difference from the centre, so that $2\de(u)=\de(2u)+\de(4u)\ge2D$. With three branch discs use instead that every input in a second disc can be completed in the third when the first input is the centre. If its image has depth below $D$, take a second input of another direction and depth below $D$. By \eqref{orth} a third input cannot cancel both to depth $D$, a contradiction to \eqref{dep}.
+
+Hence depth capped at $D$ is known by distance from the centre. At common depth $d<D$, agreement up to sign modulo depth $D$ amounts to abscissa distance of order at least $D+d$. The classes form a union of four sign quotients sharing zero. For a single branch use a fourth input equal to the centre. In one direction the other three classes satisfy the sum and difference relation exactly when some signed sum vanishes modulo depth $D$. For necessity, every exact output can be tested, and at least one of eight target depths must reach $D$. Conversely use the inverse isometry on exact representatives. Two nonzero inputs from different directions have no such output, by \eqref{orth}. This identifies the four quotients and their operations. For three branches use one input per disc, since the three centres add to zero. Taking one central input first identifies the charts with each other. Apply Lemma~\ref{fold} to the resulting operations.
+
+To identify the direction of a side having a nonbranch point $P$, use the exact quadruple on $X_T(0), X_T(u),x(P),x(P+u)$ in its direction. Alternatively use the triple on $X_T(u),x(P),x(T+P+u)$ with three branches. The two nonbranch terms must have the required relative sign by reduction. Hence a nonzero class of $u$ belongs to the corresponding target direction. If a side consists only of $H$, it has no outside incidence, and any remaining unramified direction can serve for it in the transport since all its affine points are represented as $T+u$ and all its residues lie in $H$. This observation also covers a side with no such points.
+\end{proof}
+
+\begin{lem}[Passing to full groups]\label{deep}
+Filtered isomorphisms of matching $G_\chi$ modulo $U_\chi(D)$ suffice for full filtered isomorphisms inducing the same residual maps.
+\end{lem}
+\begin{proof}
+Write $U=U_\chi$ and $L=U(b)$. The formal logarithm is isometric above $e/(p-1)$, by integration of the invariant differential and contraction of the nonlinear terms. Hence $L$ is a free $\Z_p$-lattice and $p^mL=U(D)$. Multiplication by $p$ raises positive depth by at least one since the formal law is odd. Even at depth $1/2$ the cubic term has this property. Thus the $p$-part of the exponent of $G_\chi/L$ divides $p^m$. Lift the matrix on $L/p^mL$ to an invertible integral matrix. It respects the depth flag on one period of length $e$ and therefore on every period. For each cyclic generator of $G_\chi/L$ of order $d$, choose a lift of its prescribed image. The error in its defining relation lies in $p^mL'\subseteq dL'$. Correct the lift by an element of $L'$. The resulting homomorphism is an isomorphism on the lattice and on the quotient, preserving every depth.
+\end{proof}
+
+\begin{lem}[Ordinary kernels]\label{ord}
+For ordinary reduction with matching traces the formal groups are isomorphic over $\OO$. For deformations of a fixed special fibre the identification can be made over the complete local coefficient ring.
+\end{lem}
+\begin{proof}
+The rank-one étale quotient of the $p$-divisible group has Frobenius given by the unit root of $X^2-tX+q$. Its levels lift uniquely over a henselian local base \cite{hensel}. By principal polarisation the Cartier dual of the quotient embeds in the connected part, with equality by ranks at each level. The correspondence for connected $p$-divisible groups \cite[§2.2, Proposition~1]{tate} recovers the formal group over the complete local base. The isomorphism respects depths and Galois actions. To match traces one can first take an unramified quadratic twist, scaling the abscissas by a unit.
+\end{proof}
+
+\begin{cor}\label{ordall}
+At any ordinary level $h$, the residual pair and, when $a_E>0$, the filtered automorphism orbit of $W$ in $U/([N]U+U(h))$ under automorphisms of $U/U(h)$ are complete invariants for the ternary relation and for the entire capped family.
+\end{cor}
+\begin{proof}
+Use Lemma~\ref{aff} for necessity, allowing scalar units as in \eqref{mark}. Conversely match the generator, correcting its lift to respect the relation. Use Lemma~\ref{ord} on unmarked kernels, matching the prime-to-$p$ parts as in Lemma~\ref{res}, and apply Lemma~\ref{transport}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+The exact test gives all the arguments using exact tuples in both directions. For the finite tests the ordinary case follows from Corollary~\ref{ordall} and Lemma~\ref{deep}. In the supersingular case both residual groups have order prime to $p$. With branches use Lemmas~\ref{branch} and~\ref{deep}. Without branches any nontrivial side has odd order and Lemma~\ref{aff} applies. A trivial side then has no affine inputs. Finish with Lemma~\ref{transport}. The reverse implications follow by reduction of the isometry. Hasse's bound gives $(\sqrt q+1)^2<pq$, hence $a_E\le f$.
+\end{proof}
+\section{Explicit invariants through the first boundary}
+Throughout Sections 5--7 let $e\le p-1$. We give the additional ordinary analysis for $e=p-1$ in Section~\ref{boundary}.
+
+\subsection{Variation of the ordinary mark}
+\begin{prop}\label{uniform}
+For any $e$ and an ordinary special fibre with $a=a_E>0$, the mark can be expressed in a fixed formal group so that it is uniform in $\pi\OO$ in its parameter as the coefficients vary with conditional Haar measure. Congruent coefficients give congruent parameters at every positive precision, and each next digit can be prescribed by varying one coefficient at that digit.
+\end{prop}
+\begin{proof}
+Twist by a fixed unit if necessary to put the marked subgroup on the rational side. Work over $R=\OO[[X_2,X_4,X_6]]$ with the coefficients of the completed square translated by the $X_i$. Lift a generator of the residual $p$-part with fixed abscissa. Its ordinate is a unit, so Hensel's lemma gives the section $P$ over $R$. By Lemma~\ref{ord} the formal group can be identified over $R$ with that of a fixed lift. In this group let $w\in(\pi,X_2,X_4,X_6)$ be the parameter of $[p^a]P$.
+
+If every coefficient derivative of $w$ vanished at the closed point, then over $\bar k[\epsilon]/(\epsilon^2)$ every first-order coefficient deformation would contain a lift of the generator killed by $p^a$. The multiples of $[p^{a-1}]P$ would be disjoint sections, hence a constant subgroup of order $p$. Quotienting by this subgroup gives an isogeny whose dual has kernel $\mu_p$. This kernel is killed by relative Frobenius by functoriality. It thus equals the Frobenius kernel on the quotient, both being finite locally free of rank $p$. The deformed curve is consequently the Frobenius twist of the quotient. Such a twist is constant over the dual numbers, since Frobenius kills $\epsilon$. Its identification with the original special fibre can be adjusted by a constant automorphism.
+
+This contradicts the existence of a nontrivial coefficient deformation with fixed identification of the special fibre. For $p\ge5$ one may use short models, where the only infinitesimal changes come from scaling and there are two coefficient directions. For $p=3$ the ordinary quadratic coefficient $A_2$ is nonzero in $k$. Fixing $A_2$ and $A_4$ first kills infinitesimal scaling and then translation, leaving $A_6$ free. Hence some $\partial_i w$ is a unit. For $X\in(\pi\OO)^3$, $b\in\OO$ and $j\ge1$,
+\[
+ w(X+\pi^j b\,\mathbf e_i)-w(X)
+ \equiv \pi^j b\,\partial_iw(0)\pmod{\pi^{j+1}}.
+\]
+Thus for fixed other coefficients every successive output digit is attained exactly once as the corresponding input digit varies. This gives the claimed uniformity and congruence statements. Completing the square and the fixed unit twist preserve this argument since the three remaining coefficients vary independently by unit changes with the other two held fixed.
+
+\end{proof}
+
+For $e<p-1$ the unramified logarithm identifies $U$ with a lattice of the form $\pi\OO$ and $p^aU=U(1+ea)$. Multiplication by units of $\OO$ is transitive at each depth. The ordinary invariant is therefore
+\[
+ j=\min(1+ea,\de(W)),\qquad \Pr(j\ge i)=q^{1-i}\quad(1\le i\le1+ea).
+\]
+This $j$ is a depth, unrelated to the modular invariant. Put $j=1$ when $a=0$. The capped invariant is $\min(j,h)$.
+
+\subsection{The supersingular directions}
+Put $C=[X^{p-1}]g(X)^r$. For the parameter $z=-x/y$, write $[p](z)=\sum c_i z^i$. Then
+\begin{equation}\label{series}
+ c_1=p,\qquad c_i\in p\OO\quad(p\nmid i),\qquad c_p\equiv C\pmod{p\OO}.
+\end{equation}
+Indeed $[p]^*\omega=p\omega$, $\omega=dx/(2y)$, gives the divisibilities. Compare the coefficient of degree $p$ in $\log([p](z))=p\log(z)$. All intermediate terms on the left vanish modulo $p$, including $p^p$ times the degree-$p$ coefficient of the logarithm. The coefficient on the right is the residue at $O$ of $z^{-p}\omega=-x^{-p}g(x)^r dx/2$, namely $C$ since $x$ has pole order two. Its reduction is the Hasse invariant.
+
+Here $C\in\pi\OO$. Even when $e=p-1$ each unramified kernel is a standard filtered additive lattice. At this boundary, for an input of depth one, the term $pz$ has depth $p$ and the others are deeper by \eqref{series}. The map $\log([p]u)/p$ is additive, isometric, and onto by its action on successive quotients and completeness.
+
+In each ramified direction let $w^2=\pi\mu$, $\mu=1,\eta$, and let $L=U(3/2)$. The logarithm works on $L$. Put $s=\min(e,r+v(C))$. Reduction gives
+\begin{equation}\label{ram}
+ \frac{[p](wu)}{\pi^s w}\equiv
+ (p/\pi^s)u+\pi^{r-s}C\mu^r u^p\pmod\pi,\qquad u\in\OO .
+\end{equation}
+Indeed the next possible odd multiple $3p$ contributes at relative depth at least $(3p-1)/2>e$. The expression after division belongs to $\OO$. If $s<e$, the induced map has rank $f$ over $\F_p$. If $s=e$, put $\alpha=\overline{p/\pi^e}$, $\beta=\overline{C/\pi^{e-r}}$. A nontrivial kernel occurs precisely for
+\[
+ \beta\ne0,\qquad \operatorname{N}_{k/\F_p}(-\alpha/(\beta\bar\mu^r))=1.
+\]
+Its dimension is one. The two norms have opposite signs, so at most one direction has a kernel. Put $\ep=1$ if this happens and $\ep=0$ otherwise, including $s<e$. Set $\rho=s+\ep$.
+
+The extension of $U/L\simeq(k,+)$ by $L$ is determined by the map $u\mapsto[p]u$ into $L/pL$. Every nonzero image has depth $s+1/2$ by \eqref{ram}, since in the rank-deficient case this is already the last layer. Choose bases of source and image, complete the latter to a basis adapted to the flag and lift it to the lattice. Correct each relation by $pL$ as in Lemma~\ref{deep}. Thus the unordered pair of kernels is classified by $\rho$. If $e\le r$ the type is constant. If $e>r$ the range is
+\[
+ r+1\le\rho\le e+1.
+\]
+When $e>r$, all these values occur among lifts of each fixed supersingular special fibre. The Hasse polynomial in the Legendre family has simple roots \cite[Ch.~V, §4]{sil}. Over $\bar k$ distinct roots of the cubic permit a change to that family, under which the Hasse invariant changes by a unit. Thus its differential at a zero is nonzero also in the full coefficient space over $k$. Varying successive digits of one coefficient prescribes those of $C$. In particular one can prescribe $\beta=0$ or $-\alpha$ at $s=e$. Only $|H|>1$ permits this parameter to affect the answer.
+\section{Sharp detection at finite levels}
+Assume for the supersingular analysis here that $p\ge5$, $r<e\le p-1$ and $|H|>1$. Write $d_H=5$ when $|H|=2$ and $d_H=3$ when $|H|=4$.
+\begin{prop}\label{cut}
+The extra invariant at level $h$ is precisely
+\[
+ \rho_h=\min\{\rho,\max(r+1,h-d_H+1)\}.
+\]
+It is detected by the joint test, or by the ternary test alone when $|H|=4$. For $|H|=2$ the entire ternary valuation omits this invariant.
+\end{prop}
+\begin{proof}
+There is a nonbranch abscissa $x(P)$ since $q>3$. For $y$ in the branch disc of $T$ and $W$ in the unramified direction of $P$,
+\[
+ V_3(y,x(P),x(P+T+W))=v(y-X_T(W)).
+\]
+Only the difference of the last two oriented points reduces to $T$. As $W$ varies the output disc is known by reduction. The centre gives a ball of precision $\lceil h/2\rceil$. For any other input modulo $\pi^h$ there are either no outputs or two balls of precision $h-\de(W)$ separated at order $\de(W)<h/2$, by \eqref{dist}. Each then contains $q^{\de(W)}$ classes. This identifies the centre and hence the shell $\de(V)=1/2$.
+
+\smallskip\noindent\textit{One branch.}
+For odd $i$ put $x_i=X_T([i]V)$. Grouping the eight labels gives
+\[
+ V_4(x_1,x_1,x_i,z)=v(z-x_{i-2})+2v(z-x_i)+v(z-x_{i+2}).
+\]
+Distinct positive odd indices below $p$ have pairwise order of separation one, by \eqref{dist}. Starting at $i=1$, with $x_{-1}=x_1$, exclude the known outputs modulo $\pi^2$. Then the first two terms contribute three near the new output, which is recovered to precision $l=h-3$ at the levels of interest. This works inductively since abscissa error of order at least $l$ means formal error up to sign at depth at least $l-1/2$, preserved by addition, with the sign determined by the known previous output. Thus we recover $x_i$ for all odd $1\le i<p$. Choose the odd integer $b_1$ nearest to $p/2$, so $p/3<b_1<2p/3$. Put $c=2p-3b_1$. Tripling at $x_{b_1}$ recovers $x_{3b_1}$ since $3b_1\not\equiv\pm b_1\bmod p$. Comparison with $x_c$ gives
+\begin{equation}\label{score}
+ \min(l,v(x_{3b_1}-x_c))=\min(l,\de([p]V)+1/2).
+\end{equation}
+Indeed $3b_1+c=2p$, whereas $3b_1-c$ is prime to $p$. The two depths in \eqref{dist} are therefore $\de([p]V)$ and $1/2$. In particular the test can also be read from the single value
+\[
+ V_4(x_{b_1},x_{b_1},x_{b_1},x_c)=\de([p]V)+7/2,
+\]
+since $3b_1\not\equiv\pm b_1\pmod p$ and $v(x_c-x_{b_1})=1$.
+
+\smallskip\noindent\textit{Three branches.}
+Write $X_i,X_j,X_k$ for the three charts. For $V,W$ on the shell in the same direction,
+\[
+ V_3(X_i(V),X_j(W),z)=v(z-X_k(W+V))+v(z-X_k(W-V)).
+\]
+The two outputs are separated at order one, so each is read to precision $l=h-1$. For different directions \eqref{orth} excludes such high outputs. The same shell direction is thereby matched across charts. Inserting a centre in place of one input gives twice a single distance, hence identifies the leading sign classes in the charts since $\lceil h/2\rceil\ge2$ at the relevant levels. The operation on these classes is precisely that of Lemma~\ref{fold} on $(k,+)$, including zero (an output off the shell gives zero). Orient the images by its additive lift.
+
+For shell elements the resulting odd maps $f_i$ are defined modulo depth $l-1/2$ by \eqref{dist}. For leading coefficients $a,b$ with $a,b,a+b$ nonzero, the recognised output gives
+\[
+ f_k(V+W)=f_i(V)+f_j(W)\pmod{U'(l-1/2)}.
+\]
+Indeed the other sign cannot give the prescribed leading orbit. Exchanging $V,W$ shows $f_i-f_j$ has the same value on any two such inputs. Opposite coefficients are joined through a third since $q>3$. Oddness gives $f_i=f_j$, and likewise in all charts. Induction now recovers the multiples through $p-1$. Comparing $X_i([p-1]V)$ with $X_i(V)$ gives the right side of \eqref{score} with $l=h-1$.
+For a direct check on three distinct charts, the corresponding value is
+\[
+ V_3(X_i(V),X_j([p-2]V),X_k(V))=\de([p]V)+3/2.
+\]
+Indeed, the other three multiples occurring in the signed sums are, up to sign, $p-2,p-2,p-4$, all prime to $p$.
+
+\smallskip\noindent\textit{Reading the invariant.}
+Suppose $\rho<\rho'$ are distinguished by the proposed truncation. Then $h\ge\rho+d_H$, so in either construction we may use precision $\rho+2$ for the comparison. If $\rho<e$ the minima over the shell differ by \eqref{ram}. When $\rho=e$ the maxima differ, since only the second pair has a nonzero graded kernel.
+
+\smallskip\noindent\textit{Indistinguishability.}
+If the full parameters agree use filtered transport. Otherwise write $s_0=\rho<\rho'$. In each ramified direction the quotients modulo depth $s_0+1/2$ are killed by $p$, with equal flag dimensions. Lift a flag isomorphism to an odd isometry of sets using opposite representatives and logarithmic coordinates inside cosets. It preserves depths of all sums up to $s_0+1/2$, and pair sums and differences exactly by oddness and isometry. Use exact isomorphisms in the unramified directions. By \eqref{pair} this defines an abscissa isometry.
+
+For a signed depth to change, at least three inputs must belong to one ramified direction. When $n\ge4$, fix the sign outside three of them. Flipping their signs gives eight distinct labels modulo simultaneous reversal, all active if one is. One depth is at least $s_0+1/2$ on both sides, the other seven at least $1/2$. Thus both valuations reach $s_0+4$. For triples there are four labels and the bound is $s_0+2$. With one branch no active triple has even two ramified inputs, as the third reduction would be $O$. This proves sufficiency for every cap with equal truncated parameters and the assertion about $V_3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+Combine Lemma~\ref{res}, Corollary~\ref{ordall} and Proposition~\ref{cut}. The case $p=3$ in the stated range has $e=1$ and no varying supersingular type. With a fixed reduction the least positive precisions are as follows. The exceptional rows mean supersingular reduction with $e>r$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Reduction & Coefficients & Joint & Ternary alone\\\midrule
+Ordinary & $1+ea_E$ & $1+ea_E$ & $1+ea_E$\\
+Exceptional, $|H|=2$ & $1+e-r$ & $e+5$ & impossible\\
+Exceptional, $|H|=4$ & $1+e-r$ & $e+3$ & $e+3$\\
+Other supersingular & 1 & 1 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+For sharpness vary the last relevant digit of the ordinary mark, or choose $\beta=0,-\alpha$ while fixing the lower digits of $C$. Section 5 proves realisability with the required coefficient congruences. The last two values of the varying invariant still coincide one test level earlier.
+
+Trace one gives $a_E=f$. A supersingular side with $|H|=2$ exists precisely for odd $f$ or $p\not\equiv1\bmod4$, by trace zero with cyclic group and the trace list below. Otherwise the only even supersingular trace is scalar and gives full two-torsion. For $f\ge2$ and $e>r$, $1+ef\ge e+5$ except at $f=2,e=3,p=5$, where $e+3$ suffices. This proves the uniform assertions.
+\end{proof}
+
+\begin{ex}\label{five}
+Let $K=\Q_5(\pi)$ with $\pi^3=5$. For $y^2=x^3+1$ and $y^2=x^3+2\pi x+1$ the residual groups have order six, with $|H|=2$. In the direction $\mu=1$ the graded maps are $u$ and $u-u^5$. The other direction is injective in both cases. One isometry preserves $V_3$ and every $\min(7,V_n)$, whereas no joint isometry works at level eight.
+
+Here is an independent polynomial check. Write $A=a\pi$, $a=0,2$, translate the root $R\equiv-1\bmod\pi$ to zero, and put $d=3R^2+A$, $J=4s(s^2+3Rs+d)$, $G=(s^2-d)^2$. In the translated variables
+\begin{align*}
+ S_4(0,s,s,z)&=z^2(Gz-dJ)^2,\qquad S_4(s,s,s,z)=(s-z)^2B,\\
+ B&=(s-z)^2G^2-(2sz(s+z)+12Rsz+2d(s+z))GJ+(sz-d)^2J^2 .
+\end{align*}
+For $v(s)=1$ take $z=dJ/G$. Expansion gives
+\begin{align*}
+ G^2B&=s^2(3d^2+12dRs+6ds^2-s^4)M(s),\\
+ M&\equiv-5d^6-2(d-3R^2)d^4s^2\pmod{(5s,s^4)} .
+\end{align*}
+Thus $M(\pi u)/\pi^3$ reduces to $-d^4(d^2+2au^2)$ with $\bar d=3$. The first case gives valuation seven for the second resultant, since $v(s-z)=1$. The second has simple roots $2,3$ modulo five and hence exact zeros by Hensel. On the second curve in the original coordinates, $x=-1+\pi$, $y=4+7\pi-\pi^2$ give $V_4(x,x,x,y)=8$, $V_4(y,y,y,x)=9$.
+\end{ex}
+For every $p\ge5$ take $f=1$, $e=r+1$, cyclic trace zero and the two distinct last values of $\rho$. For $p=3$ use $K=\Q_3(\pi)$ with $\pi^2=3$ and $y^2=x^3+x$, $y^2=x^3-\pi x^2+x$. Their ramified maps for $\mu=1$ are $u$ and $u-u^3$, with the other direction injective. Unramified kernels agree by Section 5 and $|H|=2$. All ternary valuations match as above. Full equivalence would identify the ramified kernels by Lemma~\ref{branch}, impossible by their different graded ranks. This proves the assertion about the first failure for every odd prime.
+\section{Enumeration and limits}
+Use absolute traces $0\le t\le2\sqrt q$. By Waterhouse \cite[Theorems 4.1 and 4.2]{water}, we include all traces with $p\nmid t$ and the supersingular traces listed below.
+\begin{itemize}
+\item $2\sqrt q$ for even $f$, and also $\sqrt q$ if $p\not\equiv1\bmod3$ and $f$ is even,
+\item $3^{(f+1)/2}$ for $p=3$ and odd $f$,
+\item zero for odd $f$ or $p\not\equiv1\bmod4$.
+\end{itemize}
+Write $m_\pm=q+1\mp t$. For nonscalar Frobenius let $w_\pm$ be the largest divisors of $q-1$ whose squares divide $m_\pm$. Denote the divisor function by $\tau$.
+\begin{prop}\label{enumerate}
+For nonscalar Frobenius the smaller invariant factors of the two groups are exactly the pairs $u\mid w_+$, $v\mid w_-$ of the same parity. The number of unordered pairs of groups is
+\[
+ c_t=\tau(\lcm(w_+,w_-)).
+\]
+For scalar Frobenius $c_t=1$ and the groups are squares of cyclic groups.
+\end{prop}
+\begin{proof}
+The smaller factors are prime to $p$ by cyclicity of geometric $p$-torsion. For $d$ prime to $p$, full $d$-torsion lies in a side precisely when $F\mp1$ is divisible by $d$ in the integral endomorphism ring $\operatorname{End}_k(\bar E)$, by factorisation through $[d]$. The Weil pairing and the group orders give the indicated divisibilities. Parity must agree because $H$ is common.
+
+Conversely in $\Q(F)$ the elements $(F-1)/u,(F+1)/v$ are integral by trace and norm, using $t\equiv\pm2$ at the respective divisors. Their orders containing $\Z[F]$ have enlargement indices $u,v$. Their lattice sum is the order of enlargement index $\lcm(u,v)$, by the conductor description of quadratic orders. In the supersingular case enlarge locally at $p$ to the maximal order there. Waterhouse realises this endomorphism order in the given isogeny class. The factors are now at least the prescribed ones in divisibility, and the prime-to-$p$ part of the index bounds their least common multiple. Since $\gcd(w_+,w_-)\mid2$ (its square divides $2(q+1)$ and it divides $q-1$), the least common multiple determines each exponent using common parity at two. This proves exactness. To count the pairs, observe that $4\mid m_+$ if and only if $4\mid m_-$, since $m_++m_-=2(q+1)$. Thus $w_+$ and $w_-$ have the same parity, and the inverse to taking least common multiples is
+\[
+ D\longmapsto\big(\gcd(D,w_+),\gcd(D,w_-)\big),\qquad D\mid \lcm(w_+,w_-).
+\]
+At $t=0$ both $w$'s are equal and at most two, so exchange causes no further duplication. For scalar Frobenius the assertion follows directly from $F=\pm\sqrt q$.
+\end{proof}
+
+Let $\mathcal N(K)$ denote the number of equivalence classes. For $e<p-1$ sum over all residual pairs, weighting each ordinary pair by $1+ea_E$, each supersingular pair with even trace by $1+\max(0,e-r)$, and every remaining pair by one. Indeed $a_E=v_p(m_+m_-)$, and even trace is equivalent to $|H|>1$. At finite level cap the ordinary weight at $h$. The exceptional supersingular weight becomes
+\[
+ 1+\min(e-r,\max(0,h-d_H-r)).
+\]
+For triples alone use weight one when $|H|=2$ in the supersingular case.
+The counts over $\Q_3$, $\Q_5$ and $\Q_7$ are $7$, $8$ and $11$, respectively. For $K=\Q_5(\pi)$ with $\pi^3=5$ the successive joint counts through level eight are
+\[
+ 6,\ 8,\ 10,\ 12,\ 12,\ 12,\ 12,\ 13.
+\]
+The ternary count stays at twelve from level four. A plateau alone does not certify stabilisation.
+
+\begin{thm}
+Define multiplicative $w$ by $w(1)=w(2)=1$ and $w(\ell^j)=2$ on all other positive prime powers. Put
+\[
+ W(n)=\sum_{D\mid n}\frac{w(D)}{D^2},\qquad
+ \lambda=1-\frac1p+\frac{2e}{p-1}.
+\]
+For $e<p-1$ one has
+\[
+ \mathcal N(K)=2\sqrt q\,\lambda W(q-1)
+      +O\big((1+ef)\tau((q-1)^2)\big).
+\]
+Over $\Q_p$ the lower and upper limits of $\mathcal N(\Q_p)/\sqrt p$ as $p$ runs through the primes are $5/2$ and $17/4$. For fixed $p,e$ with $e<p-1$ and $f\to\infty$ the respective limits after division by $\sqrt q$ are
+\[
+ 2\lambda W(p-1),\qquad \frac{17}{4}\lambda\frac{p^2-1}{p^2+1}.
+\]
+\end{thm}
+\begin{proof}
+Expand the divisor count in Proposition~\ref{enumerate}. For each $D\mid q-1$ and each exact prime power $\ell^j\Vert D$ choose the congruence $t\equiv\pm(q+1)\bmod\ell^{2j}$. The signs agree only for $\ell^j=2$, so there are $w(D)$ progressions modulo $D^2$. Removing multiples of $p$ gives density $1-1/p$. The valuation weight adds $e$ for each of the two disjoint congruences $t\equiv\pm(q+1)\bmod p^i$ at $1\le i\le f$. The additional density is $2e(1-1/q)/(p-1)$. The errors of counting progressions sum as stated because $\sum_{D\mid n}w(D)\le\tau(n^2)$. The bounded number of supersingular traces contributes within the same error by the divisor bound.
+Replacing $1-1/q$ by $1$ in that additional density contributes $O(eW(q-1)/((p-1)\sqrt q))$, absorbed in the stated error.
+
+For odd primes $W(p-1)\ge5/4$. Dirichlet's theorem supplies arbitrarily large primes congruent to three modulo four and to two modulo all odd primes below any fixed cutoff. For the opposite extreme take primes congruent to one modulo growing factorials. The absolutely convergent full sum is $17/8$, from $\zeta(2)^2/\zeta(4)$ with the factor at two corrected by $-1/4$ locally. For fixed $p$ take successively large prime $f$ for the lower limit and factorial $f$ for the upper limit. A fixed divisor coprime to $p$ occurs eventually in the first sequence only for multiplicative order one, and eventually in the second for every order. Remove the local factor at $p$ for the upper limit. In both regimes the normalised errors tend to zero by $\tau(n)=O_\delta(n^\delta)$ for every $\delta>0$.
+\end{proof}
+\section{The first boundary and the marked torsion line}\label{boundary}
+Take $e=p-1$. For an ordinary residual pair put $a=a_E$. If $a=0$ the weight and both least positive precisions equal one. Assume $a>0$, and twist to put the marked side over $k$. In this section $t$ is the signed trace of that side, so $t\equiv1\bmod p$.
+
+\begin{thm}\label{edge}
+For ordinary reduction at the boundary the following hold for every odd $p$.
+\begin{enumerate}
+\item If $\mu_p\not\subset K$, the class weight at level $h$ is $\min(h,1+ea)$ and the optimal coefficient and test levels are both $1+ea$.
+\item If $\mu_p\subset K$, put $m_1=f-1$, $m_p=1$, $m_d=f$ for $2\le d<p$. Define
+\[
+ D_l=\{(k,d):0\le k<a,\ 1\le d\le p,\ m_d>0,\ ek+d<l\},\qquad
+ A(l)=1+|D_l|.
+\]
+Then the weight at finite level $h$ and the full weight are respectively
+\[
+ \begin{cases}
+ h & h\le p,\\
+ A(h)+A(h-e)-\ind_{f>1}& h>p,
+ \end{cases}
+ \qquad
+ 2\big(1+a(p-1+\ind_{f>1})\big)-\ind_{f>1}.
+\]
+The optimal coefficient level is $ea+2$, and the optimal test level is $e(a+1)+2$. In either case the ternary test suffices.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Write $U$ for the marked kernel, $U_i=U(i)$. By \eqref{series}, multiplication by $p$ from layer one to layer $p$ is
+\[
+ u\longmapsto \alpha u+\bar C u^p,\qquad \alpha=\overline{p/\pi^e}.
+\]
+Here $\operatorname{N}_{k/\F_p}\bar C\equiv t\equiv1\bmod p$. Indeed by counting points modulo $p$ the trace is the coefficient of $X^{q-1}$ in $\bar g^{(q-1)/2}$, since the degree is below $2(q-1)$. In the product of Frobenius powers of $\bar g^r$ each degree is at most $3r<2p-1$, so taking the lowest base-$p$ digit and iterating forces degree $p-1$ from every factor.
+
+The displayed map has a nonzero kernel exactly if $\operatorname{N}_{k/\F_p}(-\alpha)=1$. This is equivalent to $\mu_p\subset K$. Indeed, reducing $((1+\pi u)^p-1)/\pi^p$ gives $\alpha u+u^p$, with nonzero derivative, and any nontrivial $p$-th root has distance of order one from unity by the cyclotomic polynomial. When the graded map is invertible, multiplication shifts every depth by $e$ and maps $U$ onto $U_p$ by completeness. Lift an adapted basis of $U/pU$ to a lattice basis. Its weights are $1,\ldots,e$, each repeated $f$ times. Filtered elementary operations are transitive on each depth, just as on $\pi\OO$. Corollary~\ref{ordall} and Proposition~\ref{uniform} give part one.
+
+In the other case the graded kernel is one-dimensional. Since $pU_2=U_{p+1}$ bijectively by the logarithm, each vector of the kernel lifts uniquely to $p$-torsion. Denote this line by $T$. Taking the inverse image of a complementary hyperplane in $U/U_2$ gives
+\[
+ U=T\oplus F_0,\qquad T\simeq C_p.
+\]
+The image of $pF_0$ in layer $p$ is a hyperplane, and $pF_0$ contains $U_{p+1}$. Take lifts of bases in depth one on the complement, at depths $2,\ldots,p-1$ on the full layers, and at depth $p$ on a complementary line to that hyperplane. These give a free $\Z_p$-basis of $F_0$ with weights $d$ and multiplicities $m_d$. Indeed their successive $p$-powers give a basis of each graded layer of $F_0$, using the two complementary spaces at depth $p$ and periodicity thereafter. Successive approximation and independence prove the assertion. Depth is the minimum of $d+ev_p(c)$ over nonzero coefficients $c$, also counting a nonzero torsion component at depth one.
+
+Set $U^{(h)}=U/U_h$ and $M_h=U^{(h)}/p^aU^{(h)}$. We need the action induced by filtered automorphisms of $U^{(h)}$, which need not comprise all filtered automorphisms of $M_h$. For $h\le p$ the former is a flag group on an elementary abelian group. The depth gives $h$ orbits including zero.
+
+For $h>p$ order the pairs of $D_l$ lexicographically, first by $k$. The first nonzero digit vector of a free element in $M_l$ has an index in $D_l$, or the index $\varnothing$ for zero. A filtered map between free coordinates from weight $d$ to weight $d'$ allows every integral coefficient if $d'\ge d$, and requires a multiple of $p$ otherwise. Indeed the spread of weights is $e$, so the indicated coefficients respect both depth and order in each quotient. A free block can therefore only move the first index later, with $\varnothing$ last. A unit and elementary shears from a first nonzero coordinate reduce every such element to one basis element times $p^k$. This works also when different indices have the same numerical depth.
+More explicitly, the order of a weight-$d$ generator before reducing modulo $p^a$ is $p^{n_d}$ with $n_d=\max(0,\lceil(h-d)/e\rceil)$. For $d'<d$ one has $n_{d'}\le n_d+1$, so the required factor $p$ also suffices for the order condition. From a pivot $(k,d)$ one can clear any digit $(i,d')$ strictly later in the order by a shear with coefficient divisible by $p^{i-k}$. For $d'<d$ this uses $i>k$. A unit change on the pivot coordinate handles its own higher digits.
+
+The free digit $(0,1)$, when present and nonzero, can eliminate any torsion component. Its nonvanishing is invariant since the free generators of weight one still have order at least $p^2$ in $U^{(h)}$. When this digit vanishes, the vanishing of the torsion component is invariant by applying the same reasoning to the inverse. For torsion component zero, the first free index at $h$ is complete. For nonzero torsion component normalise it to one. Shears from $T$ may add precisely the image in the free quotient of the free elements killed by $p$ in $U^{(h)}$. These are the elements of depth at least $h-e$ before the further reduction modulo $p^a$. Consequently the remaining invariant is the first free index at precision $h-e$, excluding $(0,1)$. It is invariant by the free block argument in both directions and complete by the same reductions. This gives the two summands and the correction in the formula.
+
+For the full group no nonzero shear from $T$ into $F_0$ is possible. The largest free digit depth is $e(a-1)+p=ea+1$. Thus $U_{ea+2}\subseteq p^aU$, and the last digit is necessary for coefficient precision by comparing the zero mark with a mark supported on this digit, using Proposition~\ref{uniform}. For recognition compare pure torsion with the same torsion plus that last digit. These merge through level $ea+1+e$, then separate. At the next level both digit sets are complete. This proves all sharpness assertions.
+\end{proof}
+
+\begin{cor}[Mass of each orbit]\label{mass}
+In part two at $h>p$ put $R_l=\sum_{(k,d)\in D_l}m_d$ and
+\[
+ B_l(k,d)=(p^{m_d}-1)p^{\sum_{(i,j)\in D_l,\ (i,j)>(k,d)}m_j},
+ \qquad B_l(\varnothing)=1.
+\]
+For a uniform coefficient lift of the fixed reduction the probabilities in the two families of the proof are respectively
+\[
+ \frac{B_h(s)p^{\ind_{s=(0,1)}}}{p^{1+R_h}},\qquad
+ \frac{(p-1)B_{h-e}(s)}{p^{1+R_{h-e}}}.
+\]
+In the first family $s\in D_h\cup\{\varnothing\}$. In the second $s\in D_{h-e}\cup\{\varnothing\}$ with $(0,1)$ excluded. For $h\le p$ the depth distribution is $\Pr(\de\ge i)=q^{1-i}$ through $h$.
+\end{cor}
+\begin{proof}
+Proposition~\ref{uniform} makes the mark uniform on $M_h$, since its classes are unions of equal-sized parameter balls. Count the first nonzero vector and all later digits. In the second family there are $p^{R_h-R_{h-e}}$ invisible free tails. The torsion component gives the other factors.
+\end{proof}
+
+For $p\ge5$ combine this theorem with Proposition~\ref{cut} and the enumeration in Section 7. At $e=p-1$ the optimal uniform coefficient level is the ordinary answer at $a=f$. The optimal joint level is $\max\{L_{\rm ord}(f),L_{\rm ss}\}$, where $L_{\rm ord}(f)$ is the ordinary test level at $a=f$ and $L_{\rm ss}$ equals $e+5$ if cyclic trace zero is available and $e+3$ otherwise. The scalar trace supplies full two-torsion in the latter case.
+
+\begin{ex}
+For $p=5$, $e=4$, $f=1$ there are six residual pairs. Two ordinary pairs have $a=1$ and one supersingular pair has $|H|=2$. The latter has weight three. For $\pi^4=5$ the ordinary marked weight is five, giving $16$ full types and joint level nine. For $\pi^4=-5$ the weight is ten, giving $26$ full types and joint level ten. The same $p,e,f$ therefore need not determine the answer.
+\end{ex}
+\section{Recognition at the same level for arbitrary ramification}
+Write $F_\chi(d)=U_\chi/U_\chi(d)$ with its depth filtration. Let $\nu$ denote the first depth of a direction, either $1$ or $1/2$. We call the set of elements of depth $\nu$ its first shell.
+
+\begin{thm}\label{same}
+For every positive integer $h$ and every odd $p$, joint isomorphism of $\ZZ_{3,h},\ZZ_{4,h}$ is equivalent to the existence of a single isometry of $\OO$ transporting $\min(h,V_n)$ for all $n\ge3$. Isomorphism of $\ZZ_{3,h}$ alone is equivalent to the existence of an isometry transporting $\min(h,V_3)$. In Theorem~\ref{general} a sufficient joint level is $D+4$ if $q>3$, and $D+5$ if $q=3$.
+\end{thm}
+
+The converse implications about the relations follow by reduction. For the forward implications we may construct a different isometry. Corollary~\ref{ordall} settles the ordinary case. For supersingular reduction we prove the following complete list of data in addition to the residual pair. In the list replace any $d<\nu$ by $\nu$. Write $C_j$ for the cyclic group of order $j$.
+\begin{itemize}
+\item Attach $F_\chi(d)$ to its unramified side $C$, with
+\[
+ d=\begin{cases}
+ 1&C=\{O\},\\
+ h-3&C=H\ne\{O\},\\
+ h-1&C\simeq C_4\ \text{or}\ C_2\times C_4,\\
+ h&\text{otherwise}.
+ \end{cases}
+\]
+\item For $|H|>1$ include the unordered ramified pair $F_\chi(d)$ with $d=h-3/2$ if $|H|=4$, and with $d=h-7/2$ if $|H|=2$, subtracting one more in the latter case when $q=3$. For the ternary test alone omit the ramified pair if $|H|=2$.
+\item When $q=3$, $|H|=4$, both sides equal $H$. In each of the four directions put $d=h-3\nu$. For $d\le\nu+1$ no data are needed. Otherwise replace the single quotient by the pair
+\begin{equation}\label{overlap}
+ U/U(d-1),\qquad U(\nu+1)/U(d),
+\end{equation}
+requiring agreement of the two filtered isomorphisms on $U(\nu+1)/U(d-1)$. The permutations of the two unramified and the two ramified directions are independent.
+\end{itemize}
+
+\subsection{Necessity on unramified sides}
+A point of order other than $1,2,4$ gives the assertion by Lemma~\ref{aff}. If the exponent divides four, rank at most two leaves the displayed exceptions and $C_4^2$. In the latter case choose $Q,R$ with distinct nonzero doubles. Then $Q,R,Q+R$ are nonbranch. Orient their images so that the third is the sum on reduction. Taking images of the first two origins as origins and their sum as the third target origin gives $\gamma(u+v)=\alpha(u)+\beta(v)$ modulo depth $h$ with $\alpha(0)=\beta(0)=0$. Setting each argument in turn equal to zero gives a common additive isometry. The case $C=H\ne\{O\}$ forces $|H|=4$, $p=3$ because $|C|\equiv1\bmod p$, and is treated below.
+
+Whenever a nonbranch point exists, the centre of each branch disc is recognised to precision $h$. The nonbranch test in the proof of Proposition~\ref{cut} uses only \eqref{dep} and \eqref{dist}, so applies for any $e$ and odd $p$. In the designated output disc the centre has $q^{\lfloor h/2\rfloor}$ completions. Each other input has either none or $2q^j$ for some integer $j<h/2$.
+
+For $C_4,C_2\times C_4$ the required quotient is fixed for $h\le3$. For $h\ge4$ take a torsion lift $P$ of order four, $T=2P$, and corresponding torsion lifts in the target. Write $\phi(x(P+u))=x(P'+\alpha(u))$. Since only the sum reduces to $T$, the ternary relation gives
+\[
+ \phi(X_T(u+v))\equiv X_{T'}(\alpha(u)+\alpha(v))\pmod{\pi^h}.
+\]
+Taking $u=v=0$ gives $\de(\alpha(0))\ge h/2$, and $v=-u$ gives oddness of the induced first-layer permutation $L$. When $\de(u+v)=1$, comparison with $(u+v,0)$ gives agreement of the sums up to sign modulo depth $h-1$ by \eqref{dist}. For leading coefficients $a,b$ this implies $L(a+b)=\pm(L(a)+L(b))$. If $a,b,a+b\ne0$ and the negative sign occurs, applying the rule to $a+b,-b$ gives $-L(a)-2L(b)=\pm L(a)$, impossible by injectivity and oddness. Thus the sign is positive at the first layer and hence at the full precision $h-1$. The map $\alpha(u)-\alpha(0)$ is additive for sums of depth one. For a deeper sum choose $w$ with first coefficient outside $\{0,-b\}$, so that $v+w,u+v+w$ have depth one. Comparing the two associations of the latter sum proves the assertion.
+
+\subsection{Three branch discs}
+For $\nu=1/2$ or for the case $C=H\ne\{O\}$ at $\nu=1$, put $d=h-3\nu$. Only $d\ge\nu+2$ needs proof, since a first layer alone always has the same filtered type. Each centre maps to depth greater than $\nu$. Otherwise take a second target input in another branch disc of the same depth $r_0\le\nu$ and a different direction. No third input can cancel both components by \eqref{orth}, giving $V_3\le4r_0<h$, although the source centre admits an exact completion with every input in the second disc.
+
+The shell of depth $\nu$ is therefore preserved by distance from the centre. On this shell, separation order greater than $2\nu$ means the same direction and the same leading coefficient up to sign. For two inputs on distinct charts $i,j$ in a common direction, grouping by the last sign in \eqref{dep} gives, with $k$ the remaining chart,
+\[
+ V_3(X_i(u),X_j(v),z)
+ =v_K(z-X_k(u+v))+v_K(z-X_k(u-v)),
+\]
+where $v_K$ denotes the valuation. The outputs have separation order $2\nu$ by \eqref{dist}. Since $h>4\nu$, the relation gives two balls of precision $h-2\nu=d+\nu$. For different directions there is no output. Thus the same permutation matches directions in every chart. An unramified direction belonging to a side containing a nonbranch point $P$ is identified by existence of a completion with $x(P)$ above $x(T+P)$ in reduction, since the other direction gives order at most two in the nonbranch test.
+
+One of the two outputs is deeper than the shell precisely when the input coefficients agree up to sign. Hence the bijections of leading sign classes agree in the three charts. With zero adjoined, they preserve the unordered sum and difference operation. Orient by the additive lift from Lemma~\ref{fold}. On any fixed nonzero leading coset, the separation order of two abscissas is $\nu$ plus the depth of the difference of the oriented arguments. Thus each chart induces an odd shell isometry $f_i$ modulo depth $d$. For leading coefficients $a,b$ we have
+\begin{equation}\label{shell}
+ f_k(u+v)=f_i(u)+f_j(v)\pmod{U'(d)}
+ \qquad(a,b,a+b\ne0).
+\end{equation}
+Indeed $[a+b]\ne[a-b]$ and the orientation fixes the sign of the chosen output.
+
+Write $D_0=U(\nu+1)/U(d)$. For $q>3$ exchange $u,v$ in \eqref{shell}. The difference $f_i-f_j$ is constant on any two inputs with nonopposite leading coefficients. Opposite ones are joined through a third. Oddness gives a common map $f$. Comparing $(u+t,v)$ with $(u,v+t)$ for $t\in D_0$ shows by the same argument that $f(u+t)-f(u)$ is independent of $u$. Successive increments give an additive map $g$ on $D_0$, a filtered isomorphism by the metric on any fixed leading coset. Extend $f$ by $g$. For opposite leading coefficients write $v=-u+t$ and use oddness. This proves additivity in all cases.
+
+If $q=3$ choose a shell element $u_0$ and set $v_i=f_i(u_0)$. For $x,y,t\in D_0$ apply \eqref{shell} to $(u_0+x+t,u_0+y)$ and $(u_0+x,u_0+y+t)$. The increment by $t$ is independent of the chart and of $x,y$. This gives a common additive isometry $g$ of the deeper subgroup. Using $2u_0=-u_0+3u_0$ and oddness yields
+\begin{equation}\label{three}
+ f_i(u_0+t)=v_i+g(t),\qquad v_i+v_j+v_k=g(3u_0).
+\end{equation}
+For $t$ of depth $\nu+1$ the pairs $(u_0+t,u_0)$ and $(u_0-t,u_0)$ have a common deeper output $X_k(t)$. In each target pair only the difference output is deeper than the shell. Hence the abscissas corresponding to $v_i-v_j\pm g(t)$ agree to order $d+\nu$. With arbitrary full representatives, \eqref{dist} gives
+\[
+ \de(2g(t))+\de(2(v_i-v_j))\ge d+\nu.
+\]
+The first depth is $\nu+1$, so all $v_i$ agree modulo depth $d-1$. On that quotient the common class $v_*$ satisfies $3v_*=g(3u_0)$ by \eqref{three}. This is the only additional relation for adjoining $u_0$ to the deeper subgroup, since the first layer has order three. We obtain the two compatible maps in \eqref{overlap}.
+
+Conversely, lift the image of $u_0$ on the first quotient in \eqref{overlap} to $v_0$ modulo depth $d$. Let $g$ be the second isomorphism. Set $v_1=v_2=v_0$, $v_3=g(3u_0)-2v_0$. Compatibility gives $v_3\equiv v_0$ modulo depth $d-1$. Use \eqref{three}, oddness and $g$ on the three cosets in each chart. The resulting odd isometries induce the same homomorphism modulo depth $d-1$ and agree on the deeper subgroup modulo depth $d$.
+
+\subsection{One branch over more than three residues}
+Here $\nu=1/2$, $d=h-7/2$, and we may take $d\ge\nu+2$. A nonbranch point exists and recognises the centre. For a common ramified direction on the shell, writing $X=X_T$ gives
+\begin{equation}\label{dbl}
+ V_4(X(u),X(u),X(v),z)
+ =2v_K(z-X(v))+v_K(z-X(2u+v))+v_K(z-X(2u-v)).
+\end{equation}
+Consider only $z$ outside the class of $X(v)$ modulo $\pi^2$. For different directions the valuation is at most four. The cancelling copies contribute at most two, and the other four labels have depth at most $1/2$ by \eqref{orth}. In a common direction the leading classes $[2a+b],[2a-b]$ are distinct, and one equals $[b]$ exactly if $[a]=[b]$. Thus at least one output remains and each remaining output is read to precision $h-3=d+\nu$. This matches directions and recovers the unordered leading operation, since the omitted output is known whenever present. For $p\ge5$ using $b=a,3a,\ldots,(p-4)a$ successively recovers the odd multiples through $[(p-2)a]=[2a]$. At $p=3$ doubling acts trivially on sign classes. Hence we recover doubling and then ordinary sum and difference by replacing $a$ with $a/2$.
+
+Orient by Lemma~\ref{fold}. As above, the shell map $f$ satisfies
+\begin{equation}\label{partials}
+ f(2u+v)=2f(u)+f(v)\pmod{U'(d)}\qquad(a,b,a+b,2a+b\ne0).
+\end{equation}
+Indeed $[2a+b]\ne[b]$ under these conditions. Comparing $(u+t,v)$ with $(u,v+2t)$ for $t\in D_0=U(\nu+1)/U(d)$ gives
+\[
+ 2(f(u+t)-f(u))=f(v+2t)-f(v).
+\]
+For each $a$ there is an admissible $b$. Thus $f(u+t)-f(u)$ depends only on $a,t$, giving an additive isometry $g_a$ by successive increments. Oddness gives $g_{-a}=g_a$, and the comparison gives $g_a=g_b$ for admissible pairs. For $p\ge5$ one of $\pm b$ is admissible. At $p=3$ independent coefficients work, and proportional ones already agree. Write $g$ for the common isomorphism.
+
+For $p\ge5$, \eqref{partials} gives all odd multiples through $p-2$. With the odd $b_1,c$ of Proposition~\ref{cut}, tripling $b_1u$ and using $3b_1u=-cu+2pu$ gives
+\[
+ g(2pu)=f(3b_1u)+f(cu)=2pf(u).
+\]
+For $p=3$ choose $v$ with independent coefficient and apply \eqref{partials} three times, adding $2u$ to the current second input. Thus $g(6u)=6f(u)$. In both cases $g(pu)=pf(u)$. Comparing $(p-2)u=-2u+pu$ gives $f(2u)=2f(u)$. Extend by $g$. Equal or opposite coefficients give additivity by increments and oddness. Otherwise apply \eqref{partials} to $(u/2,v)$ or $(v/2,u)$. If both fail then $a=-2b,b=-2a$, forcing $p=3$ and $a=b$, already considered.
+
+\subsection{One branch over the field of three elements}
+Now $d=h-9/2$, again with $d\ge5/2$. Each ramified direction has one nonzero leading sign class. These are the two noncentral classes modulo $\pi^2$ in this branch disc. At $e=1$ both kernels are standard by Section 5. At $e\ge2$ the linear, cubic and higher terms all have depth at least $5/2$ on the shell by \eqref{series}, supersingularity and oddness. Thus $\de(3u)\ge5/2$. Choose a shell element $u_0$, with image oriented as $v_0$. On this leading coset \eqref{dist} gives the map
+\[
+ u_0+t\mapsto v_0+g(t),\qquad t\in D_0=U(3/2)/U(d).
+\]
+The isometry $g$ fixes zero, so its map on the layer of depth $3/2$ is additive, being a permutation of $\F_3$ fixing zero. Among the four signed sums of three inputs $u_0+t_i$ up to sign, exactly one is deeper than $1/2$, namely $W=3u_0+t_1+t_2+t_3$. For fourth input $z$ with $v_K(z-X(0))>1$ the three shallow sums each contribute one. Thus $V_4=3+v_K(z-X(W))$.
+
+Take two triples of representatives with the same $W$ of depth $3/2$. Since $3v_0$ is deeper, their two target sums $W'_1,W'_2$ have the same nonzero leading coefficient at depth $3/2$. The common exact output $X(W)$ forces their abscissas to agree to precision $h-3$. By \eqref{dist},
+\[
+ \de(W'_1-W'_2)\ge h-3-\de(W'_1+W'_2)=h-9/2=d .
+\]
+For any $x,y\in D_0$ choose $t$ making $3u_0+x+y+t$ have depth $3/2$. Comparing $(x,y,t)$ with $(x+y,0,t)$ proves additivity of $g$. Finally take $l$ of depth $3/2$ and compare $(l-3u_0,0,0)$ with $(-l-3u_0,0,0)$. The common output and opposite target leading terms now give $\de(W'_1+W'_2)\ge d$. Thus $2(3v_0-g(3u_0))=0$ modulo depth $d$. Since two is invertible, $u_0\mapsto v_0$ respects the defining relation over $D_0$, giving the required filtered isomorphism.
+
+\subsection{Sufficiency and the improved bound}
+\begin{proof}[Completion of the proof of Theorem~\ref{same}]
+Match the residual groups by Lemma~\ref{res} and lift by prime-to-$p$ torsion. Lift each finite kernel map to an odd isometry of sets by choosing opposite representatives, zero for zero, and matching increments on each coset in the parameter $z$. For a trivial quotient we can still match the first layer additively. Thus, outside the exceptional pair \eqref{overlap}, we have additive agreement to depth
+\[
+ d_*=\max(d,\nu+1).
+\]
+For the ramified directions omitted in the ternary test use arbitrary odd isometries. For \eqref{overlap} use the three lifts of \eqref{three} on their respective charts. This gives a bijective isometry of abscissas by \eqref{pair} and \eqref{orth}.
+
+The active labels agree by reduction. Suppose one has unequal depths whose minimum is less than $h$. Choose a direction attaining that minimum on the smaller side. Its subtotal must change depth, so the whole label reaches at least the precision of additive agreement on both sides. All other subtotals reach at least that precision as well. Outside \eqref{overlap}, at least three inputs must have nonzero formal component in the chosen direction, since odd isometries preserve pair sums and differences in depth. A direction of precision at least $h$ cannot cause this change. We show in each remaining case that \emph{both} total valuations reach $h$.
+\begin{itemize}
+\item On $C_4$ or $C_2\times C_4$ there is agreement to $h-1$. Flip one branch input in this direction if available, otherwise two nonbranch inputs there. The latter have the same nonzero residual double of order two. Either choice gives a second active label of depth at least one, since other components are unchanged.
+\item For a direction supported only on branches, flip signs independently at three such positions. The reduction is unchanged. For triples there are four labels modulo simultaneous reversal, all of depth at least $\nu$, one reaching $h-3\nu$. With one branch no active triple can have even two branch inputs, since the third would reduce to $O$. This also justifies the omission in the ternary test. For $n\ge4$ we have eight labels, one reaching $d_*$. Outside the exceptions below $d_*+7\nu\ge h$.
+\item For one branch and $q=3$ in a ramified direction, $d_*\ge3/2$ and $d_*\ge h-9/2$. For exactly three nonzero inputs in that direction, flipping all three reverses its subtotal. This gives a second label reaching $d_*$, hence a total at least $2d_*+6/2\ge h$. With at least four such inputs and $n\ge5$ there are at least sixteen labels, giving $d_*+15/2\ge h$. For four at $n=4$, flip a deeper input if available. Otherwise cancellation on the first layer over $\F_3$ requires two of each sign, and we flip an opposite pair. Either choice gives another label of depth at least $3/2$, so the total reaches $d_*+3/2+6/2\ge h$.
+\item For $q=3$ and three branches all inputs are over branches. When $d\le\nu+1$ use the common first layer as above. Otherwise the maps in \eqref{three} agree additively to $d-1=h-3\nu-1$. For $n\ge4$ all labels are active if one is. Their depths total at least $d-1+7/2\ge h-1/2$, hence at least $h$ by integrality.
+
+For $n=3$ the three reductions are distinct. A changed direction requires at least two nonzero inputs there. If the smaller depth reaches $d$, the remaining three labels each reach $\nu$, since any input in another direction is then alone in it and has depth at least $d$. Otherwise the changed direction attains $d-1$ on the smaller side by its depth grid. The deeper subgroup is transported additively to precision $d$, and a single shell input cannot cancel. Three cancelling shell inputs in $\F_3$ have the same oriented leading coefficient. By \eqref{three} their sum is preserved modulo depth $d$. Thus exactly two inputs are on this shell. The third has depth at least $\nu+1$, either in the same direction or by the minimum rule in a different direction. Flipping it gives another label reaching $\nu+1$, and the other two reach $\nu$. The total reaches $(d-1)+(\nu+1)+2\nu=h$.
+\end{itemize}
+If no label changes below $h$, the capped sums already agree. This proves sufficiency. To pass to full groups apply Lemma~\ref{deep}. Discard any side with $C=\{O\}$, since it contributes no affine inputs. An unramified kernel requires precision $D$, a ramified kernel $D+1/2$ on its own depth grid. The largest losses in ramified directions are $7/2$ and $9/2$ for $q>3$ and $q=3$, respectively. The unramified losses are at most four, using the first quotient of \eqref{overlap} when necessary.
+\end{proof}
+
+\begin{cor}[The boundary at three]
+For $p=3$, $e=2$, each supersingular residual pair with $|H|>1$ has two types. For $q>3$ these separate at level seven for $|H|=2$ and five for $|H|=4$. For $q=3$ the levels are eight and six, respectively. The ternary test still omits the $|H|=2$ distinction. Over residue field $\F_3$ the full numbers of classes for $\mu_3\not\subset K$ and $\mu_3\subset K$ are $11$ and $17$.
+\end{cor}
+\begin{proof}
+The two possibilities in \eqref{ram} first differ when a quotient retains the layer of depth $5/2$. The next-depth cutoff is $7/2$. For \eqref{overlap} the first quotient must retain this layer. Indeed when $d=7/2$ the first quotient is elementary abelian and any isomorphism of the deeper lattices induces a flag map on the common layer that extends to this elementary quotient. For $d\ge9/2$ the first quotient sees the rank. Substitution of the indicated losses gives the levels. At $q=3$ the five residual pairs include two ordinary marked pairs, two varying supersingular pairs and one constant pair. The totals follow from Theorem~\ref{edge}.
+\end{proof}
+
+\section{Distribution of equality in the representation bound}
+Fix a good equation and a residue tuple with $R>0$ and $l\ge1$ branch inputs. Lift every abscissa independently with conditional Haar measure. Write $\mathcal B_l$ for the probability of strict inequality in \eqref{V2}. The zero locus of $S_n$ has measure zero by induction on the number of variables, or one can count infinite valuation as strict. Write $\stir lj$ for a Stirling number of the second kind.
+
+\begin{thm}\label{prob}
+The probability $\mathcal B_l$ depends only on $l,q$. Uniformly over odd prime powers, for fixed $l$,
+\[
+ \mathcal B_l=q^{-1}+\stir{l}{4}\,q^{-3}+O_l(q^{-4}).
+\]
+Writing $x=1/q$, its first values are
+\begin{align*}
+ \mathcal B_1=\mathcal B_2=\mathcal B_3&=x,\qquad \mathcal B_4=x+x^3-x^4,\\
+ \mathcal B_5&=x+10x^3-30x^4+20x^5+\ind_{p=3}(x^4-x^5).
+\end{align*}
+\end{thm}
+\begin{proof}
+Write a point near a branch as $T+u$. The abscissa has expansion $X_T(u)=X_T(0)+c z(u)^2+\cdots$ with $c$ a unit by \eqref{dist} and the simple branch. Thus the squares of the leading parameters $z(u)/\sqrt\pi$ modulo positive valuation are independent uniforms in $k$. The nonbranch terms in an active sum have unramified subtotal reducing into $H$. After translation by its lift in $\HH$ this subtotal has depth at least one. All signs on the branch terms are available in an active sum. By Corollary~\ref{sharp}, strictness therefore means that some signed sum of the $l$ leading square roots vanishes.
+
+Generate a square root, up to sign, by choosing either of the independent $k$-lines $k,\sqrt{\bar\eta}\,k$ with equal probabilities, then taking a uniform element on that line. Its square is uniform, including at zero. A signed sum vanishes precisely when the two line sums vanish separately. Let $P_m$ be the probability that $m$ independent uniforms in $k$ admit a vanishing signed sum, and set $P_0=1$. We have the exact identity
+\begin{equation}\label{convolution}
+ \mathcal B_l=2^{-l}\sum_{i=0}^l\binom li P_iP_{l-i}.
+\end{equation}
+For $m\ge1$ the event defining $P_m$ is the union of the hyperplanes with normals $\{\pm1\}^m$ modulo sign. This is the threshold arrangement of the $(m-1)$-cube after an invertible linear change, cf.~\cite[§6]{bek}. Ranks must be taken in the actual residue characteristic. A subcollection of rank $j$ contributes $x^j$ with its inclusion-exclusion sign.
+
+Put $N_m=2^{m-1}$. Projection onto suitable coordinates injects a rank-$j$ span into $k^j$, so it contains at most $2^{j-1}$ sign classes. Thus all pairs and triples are independent. In rank three a span containing four sign classes projects onto the entire sign cube including opposites. Every other coordinate is a linear form on that cube taking only values $\pm1$. Squaring and averaging against the products of two distinct coordinates shows that all pairwise coefficient products vanish, since two is invertible. The form is a signed coordinate. Hence the four-class spans correspond to partitions of the $m$ positions into three blocks, with independent relative signs within each block. The partition is recovered by proportionality of coordinates on the span. Consequently
+\[
+ P_m=N_m x-\binom{N_m}2x^2+
+ \left(\binom{N_m}3-2^{m-3}\stir{m}{3}\right)x^3+O_m(x^4).
+\]
+Substitution into \eqref{convolution} cancels the quadratic coefficient. The cubic coefficient is
+\[
+ \frac{(2^{l-1}-1)(2^{l-1}-2)}6-\stir{l}{3}=\stir{l}{4},
+\]
+by the binomial theorem and the formula for surjections. The error is uniform since the number of subsets is bounded in terms of $l$. The resulting polynomial in $x$ for each characteristic has degree at most $l$ and takes value one at $x=1$ by inclusion-exclusion. This gives the formulas through four.
+
+For $l=5$ the only possible exceptional odd characteristic is three. Every sign minor of order $j\le5$ is divisible by $2^{j-1}$ by row subtraction and bounded by $j^{j/2}$ by Hadamard. Its nonzero value can therefore have no prime factor above three. One evaluation in each of the two cases determines the last two coefficients together with the value at one. At $q=3$ each line has one nonzero sign class. Strictness requires neither line to have exactly one nonzero entry. This gives $3^5-2\cdot5\cdot2^4+20=103$ choices of the five squares. At $q=5$ each line has two nonzero sign classes, represented by $1,2$ in line coordinates. For $j=0,\ldots,5$ the counts of admissible sequences of nonzero classes on one line are $a_j=1,0,2,6,16,32$, respectively. A pair must be equal, a triple mixed, and at lengths four and five every sequence works by choosing the signs. Choosing all nonzero positions and then their lines gives
+\[
+ \sum_{m=0}^5\binom5m \sum_{j=0}^m\binom mj a_ja_{m-j}=745.
+\]
+The respective probabilities $103/3^5$ and $745/5^5$ give the stated formula.
+\end{proof}
+
+\subsection{A universal conditional first moment}
+Keep $R>0$, now allowing $l=0$. Put $a_*=\ind_{n>l}$ and let $M=2^{l-1}R$ be the number of active sign orbits. In the formulas below the directions, in order, are the rational, the other unramified and the two ramified directions. Denote their first depths by $\nu_i$ and put
+\[
+ (w_1,w_2,w_3,w_4)=\frac{(1,1,q,q)}{2(q+1)},\qquad
+ F(0)=1,\quad F(c)=-q^{1-2c}\quad(c\ge1).
+\]
+For $t\ge1$ let $n_1=n_2=\lfloor(t-1)/2\rfloor$, $n_3=n_4=\lfloor t/2\rfloor$. Set $m(0)=1$ and $m(c)=q^c-q^{c-1}$ for $c>0$.
+
+\begin{thm}\label{mean}
+The mean is $M$ times a rational function of $q$ depending only on $l,a_*$. More precisely, put
+\[
+ T_t=\frac1{q^{\sum_i n_i}}
+ \sum_{\substack{0\le c_i\le n_i\\ a_*c_1=0}}
+ \left(\prod_{i=1}^4m(c_i)\right)
+ \left(\sum_{i=1}^4w_i F(c_i)\right)^l .
+\]
+Exponent zero means one. Then
+\[
+ \mathbb E[V_n]=\frac M2\sum_{t\ge1}T_t,\qquad
+ 0\le\mathbb E[V_n]-\frac M2\sum_{t=1}^{2J}T_t\le\frac{M q^{-J}}{1-q^{-1}}.
+\]
+For $l=0,1$ the mean in both cases is $Rq/(2(q-1))$.
+\end{thm}
+\begin{proof}
+Choose an active sign orbit uniformly, equivalently an oriented active vector uniformly and forget its orientation. Conditional on the nonbranch signs, branch signs are independent fair signs. If there is a nonbranch term, its abscissa lift gives a uniform point of its unramified disc by \eqref{pair}. The subtotal of all such terms, translated by the unique lift in $\HH$ of its reduction, is Haar in the rational kernel. All the torsion translations, including those from the branches, cancel.
+
+Each independent branch displacement has doubled depth $b\ge1$ with probability $(q-1)q^{-b}$ by \eqref{dist}. At this depth the two directions of matching parity are equiprobable by the two square classes of the leading digit. With a fair sign the point is Haar on the shell, meaning Haar measure restricted and normalised there. Indeed on a fixed nonzero leading coset the abscissa map adds the constant $\nu_i+j$ to the order of a parameter difference, where $j$ indexes the shell of depth $\nu_i+j$. Opposite cosets cover the same image. Thus equal subballs carry equal mass. In particular the direction probabilities are $w_i$, and the conditional shell probabilities in a direction are $(1-q^{-2})q^{-2j}$, $j\ge0$.
+
+Depth at least $t/2$ requires zero in the product of the four quotients by that depth by \eqref{orth}. Each quotient has $n_i$ visible layers. A character has conductor $c$ if the subgroup starting at layer index $c$ is the first on which it is trivial, indexing from zero. There are $m(c)$ such characters. Its average on shell $j$ equals one for $j\ge c$, equals $-1/(q-1)$ for $j=c-1$, and vanishes otherwise by subtracting two nested balls. Averaging over $j$ gives exactly $F(c)$. The rational Haar component, if present, imposes $c_1=0$. Character orthogonality on the product now gives the stated tail $T_t$. Summing tails of the doubled depth proves the mean formula.
+
+To bound the remainder, condition on all but one branch input. If two choices admit the required depth, their oriented difference has depth at least $t/2$. Their sum has depth at least $1/2$ since the residue is of order two. Equation~\eqref{pair} puts the two abscissas in a ball of precision $\lceil(t+1)/2\rceil$. Hence $T_t\le q^{-\lfloor t/2\rfloor}$. Without branches the rational uniform component gives $T_t=q^{-\lfloor(t-1)/2\rfloor}$, yielding the same stated bound for the summed remainder when paired at odd and even indices. 
+
+For exact evaluation expand the $l$-th power by the multinomial theorem. A direction with exponent $d$ and $n$ visible layers contributes, apart from $w_i^d$,
+\[
+ q^{-n}\sum_{c=0}^n m(c)F(c)^d
+ =\begin{cases}
+ 1 & d=0,\\
+ q^{-n}\left(1+(-1)^d(q-1)q^{d-1}\displaystyle\sum_{c=1}^n q^{(1-2d)c}\right)&d>0.
+ \end{cases}
+\]
+For the constrained rational direction simply use $q^{-n}$. After separating odd and even $t$, these are finite combinations of geometric sequences. Each product has at least one decaying factor, so the mean is rational in $q$.
+
+Finally for $l=0$ hold one nonbranch abscissa free. For $l=1$ hold the branch input free. The remaining oriented sums giving active labels reduce to a nonzero point, so their abscissas are integral. Grouping the two signs on the free variable via \eqref{pair} writes $V_n$ as a sum of $R/2$ orders of differences from fixed abscissas in the same residue disc, counted with multiplicity. When $l=0$ just one of the two signs is active for each such difference. Each order has tail $q^{1-h}$ for $h\ge1$. This proves the common formula. In particular, for $l\le1$ and $R=2$ the entire valuation has this geometric tail. The restriction on $l$ is essential. Over $\Q_{11}$ on $y^2=x^3-x$ take the residue tuple $(0,0,4,4)$. The last two points must be opposite, so $R=2$, whereas \eqref{V2} forces $V_4\ge2$ throughout the disc. At $(11,0,4,4)$ the resultant is $1\,414\,436\,881$, of order two. Direct enumeration modulo $11^3$ gives $19\,487\,171$ of $214\,358\,881$ ordered lifts of this residue tuple with $V_4\ge3$, as predicted by $\mathcal B_2=1/11$.
+\end{proof}
+\subsection{The complete law for three variables}
+\begin{cor}\label{ternlaw}
+Choose three independent Haar abscissas in $\OO$. Write $t$ for the trace of $\bar E$ and put
+\[
+ L=q(q-1)+t^2,\qquad s=(|H|-1)(|H|-2),\qquad
+ G(z)=\frac{(1-q^{-1})z}{1-z/q}.
+\]
+Then for $|z|<1$,
+\begin{align*}
+ \mathbb E[z^{V_3}]&=1-\frac L{q^3}+\frac{L-s}{q^3}G(z)+\frac{s}{q^3}z^2J(z),\\
+ J(z)&=\frac{1-q^{-1}+(q^2-1)q^{-3}G(z)}{1-q^{-3}z^2}.
+\end{align*}
+In particular the two probabilities of divisibility by $\pi$ and by $\pi^2$ determine $|t|$ and $|H|$ and hence the whole distribution, even though they omit finer information about the metric relation.
+\end{cor}
+\begin{proof}
+On a side of order $m$ there are $(m-1)(m-2)$ ordered zero sums of three nonzero points, by choosing the first two with nonzero sum. The $s$ all-branch triples occur on both sides. Every other zero triple belongs to one side, has zero or one branch input, and has precisely two oriented representations by the single-label argument or by fixing the branch and choosing the sign of one other point. Therefore the number of residue abscissa triples is half the sum of the two side counts, namely $L$. On the second side use an unramified twist, scaling abscissas by a unit. Theorem~\ref{mean} gives $G$ on the $L-s$ non-all-branch discs.
+
+On each remaining disc the three residues are the distinct roots of $\bar g$. The map given by the elementary symmetric functions has unit Jacobian there by the Vandermonde determinant. After translation by their values at the three lifted roots and division by $\pi$, its coordinates are independent Haar variables $a,b,c$ in $\OO$, by successive digit lifting. Thus $V_3$ has law $2+v(b^2-4ac)$. The local zeta functions of quadratic forms are classical, see e.g.\ \cite{ckw}. Here the calculation is short. This quadratic form has $q^2$ zeros modulo $\pi$ by counting separately $a=0$ and $a\ne0$. All but the origin are smooth and have conditional series $G$. The origin contributes the same law shifted by two. Solving for the series gives $J$. In particular the mean on an all-branch disc is $2+(q^2+q+2)/(q^3-1)$.
+
+The two probabilities are $L/q^3$ and $(s+(L-s)/q)/q^3$. They give $t^2,s$. When $s=0$ the parity of $t$ distinguishes $|H|=1$ from $|H|=2$ by the order $q+1-t$. For example, over $\Q_p$ take two lifts of the same ordinary trace-one reduction with mark depths $j=1$ and $j=2$ as defined in Section~5. They exist by Proposition~\ref{uniform}, have identical laws, and are distinguished by the ternary relation modulo $p^2$ by Corollary~\ref{ordall}.
+\end{proof}
+
+\begin{thm}[One mean determines every mean]\label{global}
+Over a fixed $K$ with odd residue characteristic, each of the following data determines the other three.
+\begin{enumerate}
+\item the pair $(|t|,|H|)$,
+\item the full law of $V_3$ on independent Haar abscissas,
+\item the single real number $\mathbb E[V_3]$,
+\item the sequence $(\mathbb E[V_n])_{n\ge3}$.
+\end{enumerate}
+Here the means are unconditional. They depend only on $q$ and the pair in the first item.
+\end{thm}
+\begin{proof}
+The preceding corollary gives
+\begin{equation}\label{one}
+ q^2(q-1)\mathbb E[V_3]=L+\frac{s q^2}{q^2+q+1}.
+\end{equation}
+The fractional part determines $s\in\{0,6\}$ since $q^2+q+1>6$ is coprime to $q$. Equivalently multiply the left side by $q(q^2+q+1)$ and reduce the resulting integer modulo $q^2+q+1$. This gives exactly $s$ since $q^3\equiv1$ modulo this denominator. Hence we recover $L$, $|t|$ and $|H|$.
+
+It remains to prove sufficiency for arbitrary $n$. Put $u=|H|$. For a side $C=A,B$ of order $m$ and $a>0$ define
+\[
+ D_C(a)=\frac{(m-u)^a+(m/u-1)(-u)^a}{m}.
+\]
+This counts ordered $a$-tuples in $C\setminus H$ summing to any fixed member of $H$. Indeed on $C/H$ the indicator of the complement of zero has Fourier values $m/u-1$ and $-1$. For each tuple of nonzero cosets with sum zero there are $u^{a-1}$ lifts with the prescribed sum.
+
+Consider a fixed arrangement of $a$ inputs in $A\setminus H$, $b$ in $B\setminus H$ and $l$ in $H\setminus\{O\}$. Here we count actual geometric points with residual abscissas in $k$, including the nonrational ones. The number of oriented zero sums is
+\[
+ C_{a,b,l}=
+ \begin{cases}
+ u D_A(a)D_B(b)(u-1)^l & ab>0,\\
+ D_A(a)(u-1)^l & a>0,\ b=0,\\
+ D_B(b)(u-1)^l & a=0,\ b>0,\\
+ ((u-1)^l+(u-1)(-1)^l)/u & a=b=0 .
+ \end{cases}
+\]
+Use $0^0=1$. The two subtotals must lie in $H$. If both sides occur, either subtotal in $H$ determines the other after the branch choices. With only branches, use the same Fourier calculation on $H$.
+
+Let $\mu_{l,a,b}$ be $\tfrac12\sum_{t'\ge1}T_{t'}$ from Theorem~\ref{mean} with conductor restrictions $a c_1=b c_2=0$ in place of the single restriction there. Each nonempty side supplies an independent Haar component in its own unramified kernel by the same disc argument, using a unit twist for the second side. Orthogonality of the four directions gives the indicated mean depth. For each geometric tuple there are $2^l$ sign vectors before quotienting, and averaging over the branch signs is exactly the calculation of Theorem~\ref{mean}. Summing \eqref{dep} over the residue discs yields
+\begin{equation}\label{allmeans}
+ \mathbb E[V_n]=q^{-n}\sum_{a+b+l=n}
+ \frac{n!}{a!b!l!}\,2^{l-1}C_{a,b,l}\,\mu_{l,a,b}.
+\end{equation}
+The expression is symmetric in the sides, whose orders are determined up to exchange by $|t|$. All four implications follow.
+\end{proof}
+
+In particular all the means can agree even when no isometry transports the ternary valuation. This statement concerns first moments only. It does not assert that the joint laws of all valuations are determined by one mean.
+\subsection{An independent calculation of the unconditional means}
+The following check of Theorem~\ref{global} bypasses the tuple counts in \eqref{allmeans}. Put $C_1=A$, $C_2=B$, $m_i=|C_i|$, $u=|H|$. Fix a positive integer $s$ and use $n_i$ from Theorem~\ref{mean} with $t=s$. Choose a uniform complex character $\chi$ of $A+B$ and independently choose four conductors $c_i$ with probabilities $m(c_i)/q^{n_i}$ on $0\le c_i\le n_i$. Write $I_D=\ind_{\chi|_D=1}$ for a subgroup $D$ of $A+B$ and put
+\[
+ Z_s=\frac{1}{2q}\left\{
+ \sum_{i=1}^2 \ind_{c_i=0}(m_i I_{C_i}-uI_H)
+ +2(uI_H-1)\sum_{i=1}^4 w_i F(c_i)\right\}.
+\]
+Then
+\begin{equation}\label{secondmean}
+ \mathbb E[V_n]=2^{n-2}\sum_{s\ge1}\mathbb E[Z_s^n].
+\end{equation}
+
+Indeed, for each independent Haar abscissa choose one of its two points by a fair sign, independently. Averaging \eqref{dep} gives $2^{n-1}$ times the mean depth of the sum. We calculate the probability of depth at least $s/2$. Each oriented nonbranch residue has mass $1/(2q)$ and each nonzero branch residue has mass $1/q$. Averaging the character of the total residue over $\chi$ imposes the zero-sum constraint. Under this constraint each unramified nonbranch subtotal has residue in $H$. Translate by the unique lift in $\HH$ of that residue. Each nonempty such subtotal is now independently Haar in its kernel, and all torsion translations, including those from branches, sum to zero.
+
+By \eqref{orth}, the remaining depth constraint tests the four kernel components separately. Average independently over the four dual groups at depth $s/2$. For fixed conductors a nonempty side $i$ contributes $\ind_{c_i=0}$, which can be applied to each input on that side. Each branch contributes $\sum_i w_iF(c_i)$ by the shell calculation in Theorem~\ref{mean}. These factors depend only on the input types and hence can multiply the residue characters even before averaging over $\chi$, since tuples failing the residue test contribute zero. The weighted character sum for one input is $Z_s$, by summing on $C_i\setminus H$ and $H\setminus\{O\}$. Independence gives $\mathbb E[Z_s^n]$ for the required probability. Summing the tails of twice the depth gives \eqref{secondmean}.
+
+Now $\Pr(I_H=1)=1/u$. On $I_H=0$ both $I_{C_i}$ vanish. Conditional on $I_H=1$, the latter are independent with probabilities $u/m_i$, since $(A+B)/H=(A/H)\oplus(B/H)$. Thus \eqref{secondmean} uses only $q,u,\{m_1,m_2\}$.
+
+For exact evaluation, at $s=2r+1+b$, $b=0,1$, the quantity $\mathbb E[Z_s^n]$ is a polynomial in $q^{-r}$ of degree at most $2n$ with no constant term. Indeed each positive power $d$ from one direction contributes a combination of $q^{-n_i}$ and $q^{-2d n_i}$ by the geometric sums of Theorem~\ref{mean}, with a factor $\ind_{c_i=0}$ leaving only $q^{-n_i}$. The first $2n$ terms of each parity therefore suffice to evaluate its infinite sum.
+
+\section{Local multiplicities, fixed divisors and the maximal count}\label{multsec}
+In this section only, let $\OO$ be any complete discrete valuation ring with finite residue field $k$ of cardinality $q$. We allow equal characteristic and residue characteristic two. Assume good reduction. The results on recognition and on all first moments in the preceding sections retain their original hypotheses.
+
+\subsection{The integral equation and the local order}
+Use a general integral Weierstrass equation
+\[
+ y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6
+\]
+and its standard invariants $b_2=a_1^2+4a_2$, $b_4=a_1a_3+2a_4$, $b_6=a_3^2+4a_6$ and
+$b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2$.
+For the elementary symmetric functions $s_i$ of the three abscissas set
+\[
+ S_3=s_2^2-b_4s_2-4s_1s_3-b_6s_1-b_2s_3-b_8 .
+\]
+Use the same fixed-degree resultants as in Section~\ref{depth}. This is the usual integral summation polynomial \cite{sem,ky}. Completing the square when two is a unit recovers our normalisation.
+
+The identities \eqref{pair} and \eqref{dep} hold in this generality, with the parameter $-x/y$ at the origin, which need not be odd. Indeed the generic signed product is a rational identity for the universal smooth Weierstrass curve. It holds after inverting two, so it holds on the common open locus of definition over the integral universal coefficient ring, by flatness and density. This locus meets the generic point of the product of every smooth fibre. The excluded partial sums are nonconstant and the degree-two map $x$ is separable also in characteristic two, since its deck involution is nontrivial on an elliptic curve. The two graphs again have generic multiplicity one. The divisor and cancellation argument of Section~\ref{depth} now applies verbatim. In particular no division by two is needed in a residue field.
+
+For $\bar{\mathbf x}\in k^n$ let $R_{\rm g}$ count ordered geometric solutions over $\bar k$ and let $R$ count rational ones. Put $d_i=2$ for an abscissa under a nonzero point of order two and $d_i=1$ elsewhere. Put $l=\#\{i:d_i=2\}$, $D_0=\max_i d_i$ and $M=2^{l-1}R_{\rm g}$. As before $M$ counts active sign orbits, even if some ordinates are nonrational. Let $\mathfrak m$ denote the maximal ideal at the indicated closed point of $\OO[\mathbf X]$.
+
+\begin{thm}[Local and sectional multiplicities]\label{mult}
+With order zero at a nonzero value on the special fibre, one has
+\begin{align*}
+ m:=\ord_{\mathfrak m}S_n
+ &=\operatorname{mult}_{\bar{\mathbf x}}\overline{S_n}=M/D_0,\\
+ \ord_{T=\bar x_i}\overline{S_n}(\bar x_1,\ldots,T,\ldots,\bar x_n)&=M/d_i .
+\end{align*}
+Every lift satisfies $V_n\ge m$. Thus \eqref{V2} holds for the general equation, with $R_{\rm g}$ in place of $R$ if desired. When $l>0$, the minimum $m$ is attained in every residue box.
+\end{thm}
+\begin{proof}
+A finite unramified extension splitting the residual points preserves both orders, as seen on the associated graded rings. Choose lifts $Q_i$ of one point over each residue abscissa, using base-field lifts at the rational branches. Write the local points as $Q_i+U_i$ with parameters $z_i=z(U_i)$. The expansions of $X_i-x(Q_i)$ have zero constant terms. Their first nonzero terms modulo $\pi$ have degrees $d_i$, the fibre lengths of the abscissa map. Give $\pi$ weight one and the abscissa increments weights $d_i$. Upstairs give all parameters and $\pi$ weight one. The initial substitution sends an increment of weight one to $c_i z_i$ and one of weight two to $c_i z_i^2+c'_i\Pi z_i$, where $\Pi$ is the initial form of $\pi$ and $c_i\ne0$. This is injective over the graded coefficient ring $k'[\Pi]$ of the splitting extension. Indeed the highest powers of the separate $z_i$ distinguish monomials. The substitution remains injective after setting $\Pi=0$.
+
+By the divisor identity the pullback is a unit times $M$ sum parameters. Each has order one, even on the special fibre, with a nonzero linear coefficient in every variable, by translation and inversion. Thus the weighted order downstairs is $M$ in both rings. The ordinary orders are at least $M/D_0$. Vary only $z_i$ on the special fibre. The resulting order upstairs is exactly $M$, giving the sectional formula. Taking $d_i=D_0$ proves both reverse inequalities.
+
+Evaluation in a residue box sends $\mathfrak m$ into $(\pi)$. For $l>0$, take the branch centres $x(Q_i)$ and move just one of them by $\pi$. The other abscissas can be arbitrary lifts. Indeed every monomial of ordinary degree $m$ in the initial form must use only weight-two variables, and the indicated pure $m$-th power has nonzero coefficient by the sectional formula. Branch centres lie in the base ring since their reduced points are rational over the perfect field $k$ and the curve is smooth. This also proves attainment when the nonbranch points require a residue extension.
+\end{proof}
+
+\subsection{A single hyperplane in residue characteristic two}
+\begin{cor}\label{binary}
+Suppose $q$ is even, $l>0$ and $R_{\rm g}>0$. Write $I=\{i:d_i=2\}$ and choose any lift $Q\in E(\OO)$ of the unique nonzero geometric point of order two on the special fibre. Then
+\[
+ V_n>m\quad\Longleftrightarrow\quad
+ \sum_{i\in I}\frac{x_i-x(Q)}{\pi}=0\pmod\pi .
+\]
+For independent Haar lifts of the fixed abscissas the probability is $1/q$ for every $l$. If $R>0$ this is the probability of strictness in \eqref{V2}.
+\end{cor}
+\begin{proof}
+There is at most one such branch since the equation for a fixed point of inversion is $a_1x+a_3=0$ on the special fibre and the two coefficients cannot both vanish. All branch centres may be taken equal. On the special fibre, set all nonbranch parameters to zero. With the common translated parameter, each of the $M$ signed sum parameters has linear form $\sum_{i\in I}z_i$, up to a scalar, since the signs coincide in the residue field. The abscissa increments have the same leading coefficient $c\ne0$ times $z_i^2$. Thus the ordinary initial form downstairs is a nonzero scalar times $(\sum_{i\in I}(X_i-x(Q)))^{m}$ in the graded ring, because $M=2m$ and squaring is additive. No term involving $\Pi$ can occur in that degree by the weight argument. This proves the criterion, independently of the lift $Q$. Fixing all but one branch digit leaves exactly one choice out of $q$. When $R>0$, all points in the residual fibres are rational, hence $R=R_{\rm g}$.
+\end{proof}
+
+The centre matters. Over $\Q_2$ take $y^2+xy=x^3+3$. A lift of $(0,1)$ has $x\equiv2\bmod4$ by the equation. No such lift has order two, since $x=-2y$ would imply $y^2\equiv5\bmod8$. Here $S_3(1,1,0)=-26$ and $S_3(1,1,2)=-60$.
+
+For example, over $\F_4$ put $\omega^2+\omega+1=0$. The equation
+$y^2+xy=x^3+\omega x^2+\omega$ has six points, with one affine point over $0$, two each over $1,\omega^2$, and the origin. Its subgroup of order three and its point of order two realise every $l$ with $n-l\ge2$ by the construction in Corollary~\ref{sharp}. For $l=n$ the all-branch sum vanishes precisely for even $n$. For $l=0$, lift the point of order three as torsion and displace one abscissa by $\pi$. For $l>0$, Theorem~\ref{mult} supplies equality. This works both over $\F_4((\pi))$ and over the unramified quadratic extension of $\Q_2$ with any integral lift of the model.
+
+\subsection{A finite exact test for the minimum}
+The multiplicity need not be the fixed divisor order when $l=0$. We give a bound on the size of a search for the exact minimum that depends on the local multiplicity rather than the total degree. We use the factorial method of \cite{bh,ev}.
+
+Let $P\in\OO[\mathbf X]$, choose a residue centre $\mathbf a\in\OO^n$ and suppose one special-fibre coordinate section has finite order $m$ there. Set $F(\mathbf Y)=P(\mathbf a+\pi\mathbf Y)$. Choose representatives $r_0=0,\ldots,r_{q-1}$ of the residue field. Write $u_j=\sum_i r_{j_i}\pi^i$ for the base-$q$ digits $j_i$ of $j$. Put
+\[
+ w(j)=\sum_{h\ge1}\lfloor j/q^h\rfloor,\quad
+ W(\alpha)=\sum_i w(\alpha_i),\quad B=m+w(m).
+\]
+Use the tensor Newton basis $N_\alpha(\mathbf Y)=\prod_i\prod_{0\le j<\alpha_i}(Y_i-u_j)$ and write $F=\sum_\alpha c_\alpha N_\alpha$.
+\begin{prop}\label{minimum}
+For $J=\{\alpha\in\mathbb N^n:|\alpha|+W(\alpha)\le B\}$ one has
+\[
+ \min_{\mathbf y\in\OO^n}v(F(\mathbf y))
+ =\min_{\alpha\in J}v(F(u_{\alpha_1},\ldots,u_{\alpha_n}))
+ =\min_{\alpha\in J}(v(c_\alpha)+W(\alpha))\le B.
+\]
+For $P=S_n$ take $m$ from Theorem~\ref{mult}. If $m<q$, the minimum equals $m$. In general the finite test uses at most $\binom{B+n}{n}$ tuples.
+\end{prop}
+\begin{proof}
+The digit sequence runs through the residue classes modulo $\pi^h$ cyclically with period $q^h$. Each one-variable product of length $j$ therefore has order at least $w(j)$ everywhere, with equality at $u_j$. Multiplication gives the tensor statement. Also $v(c_\alpha)\ge|\alpha|$ by expanding each monomial of $F$ in the monic Newton basis over $\OO$. For the indicated section $v(c_{m\mathbf e_i})=m$, since the degree-$m$ coefficient before scaling is a unit and higher powers give terms divisible by $\pi^{m+1}$. Hence the least $v(c_\alpha)+W(\alpha)$ is at most $B$ and occurs in $J$. Among its minimisers choose one of least total degree. At its grid point all terms with some larger index in that coordinate vanish. Every remaining other term has strictly larger valuation. This proves the equalities. For $S_n$ use the coordinate of maximal $d_i$ and the lower bound $m$.
+\end{proof}
+
+The upper bound is best possible for general polynomials. Take $P(X)=\prod_{j<m}(X-\pi u_j)$ at zero. The same digit count gives minimum $m+w(m)$. For $S_n$ another test for equality with $m$ is whether the degree-$m$ initial form, evaluated at $\Pi=1$, takes a nonzero value on $k^n$. This is a test of a polynomial \emph{function} on a finite field. A nonzero form can fail this test.
+
+\subsection{Forced extra divisibility in a nonbranch disc}
+We now exhibit a family in which the distinction in the last sentence is essential. Work over $\Q_p$ for odd $p$. Suppose $\bar P$ has order $p$ and a lift $P$ satisfies $\de([p]P)=1$. Restrict every abscissa to the disc of $x(\bar P)$. Define
+\[
+ J_h(\mathbf a)=\tfrac12\#\{\epsilon\in\{\pm1\}^n:\textstyle\sum\epsilon_i a_i\equiv0\bmod p^h\}.
+\]
+Each abscissa determines a unique $P_i$ reducing to $\bar P$. The formal logarithm identifies the kernel of reduction isometrically with $p\Z_p$, since $1>1/(p-1)$. The point $[p]P$ generates this kernel topologically. Hence the preimage of $\langle\bar P\rangle$ modulo points of depth at least $h$ is cyclic of order $p^h$ generated by $P$. Passing to the limit, $P_i=[a_i]P$ with $a_i\in1+p\Z_p$ arbitrary and unique, and $\de([b]P)=v_p(b)$ for $b\in\Z_p$. Thus
+\[
+ V_n=\sum_{h\ge1}J_h(\mathbf a),\qquad
+ m=J_1(\mathbf a)=\tfrac12\sum_{0\le j\le n,\ p\mid n-2j}\binom nj .
+\]
+
+\begin{thm}[Cyclic thresholds]\label{cyclic}
+For $h\ge2$ put $N=p^h$. One has $J_h>0$ for every lift in the disc if and only if
+\[
+ n\ge\begin{cases} N &\text{for odd } n,\\ N-p+2 &\text{for even } n.\end{cases}
+\]
+For $h=2$ the minimum of $V_n$ is $m$ below the indicated threshold and $m+1$ at the threshold of each parity.
+\end{thm}
+\begin{proof}
+Work in $\Z/N\Z$. A zero signed sum is equivalent to a subset sum equal to half the total. Adding any coefficient increases the size of the set of subset sums by at least one unless it is already the full group, since the coefficient is a generator. This proves sufficiency for $n\ge N-1$.
+
+Let $n$ be even with $N-p+2\le n<N-1$. If all coefficients are equal, balance the signs. Otherwise some coefficient occurs $t\ge\lceil n/p^{h-1}\rceil=p$ times. Scale it to one. A different coefficient $b\equiv1\bmod p$ has cyclic distance $d\ge p-1$ from zero. An interval of length $L$ and its translate by $b$ have union of size $\min(N,2L,L+d)$, by intersecting their two arcs. The $t$ ones and $b$ therefore give at least $\min(N,t+p)$ subset sums. The other $n-t-1$ coefficients complete the group.
+
+For odd $n<N$ take all ones. For even $n\le N-p$ take $n-1$ ones and $1-p$, fixing the last sign positive. The sums are odd integers in $[2-p-n,n-p]$, strictly between $-N$ and $N$. At the first threshold of each parity the same choices give just one opposite pair divisible by $N$, with absolute value $N$. At $h=2$ these witnesses prove both minimum statements.
+\end{proof}
+
+\begin{ex}\label{ex24}
+Let $p=5$, $E:y^2=x^3-2x+2$ and $P=(1,1)$. The reduction has five points. Modulo $25$ one has $[2]P=(17,16)$ and $[3]P=(7,9)$, giving $\de([5]P)=1$ by \eqref{pair}. In the disc $x_i\equiv1\bmod5$ one obtains
+\[
+\begin{array}{c|rrrr}
+ n&22&23&24&25\\\hline
+ m&427351&826045&1698458&3321891\\
+ \min V_n&427352&826045&1698481&3321892
+\end{array}
+\]
+Only the third column still needs proof. Scale a most frequent coefficient modulo $25$ to one. Its multiplicity is $t\ge5$. Other possible coefficients are $6,11,16,21$, at cyclic distances $6,11,9,4$.
+
+If another coefficient repeats, take five ones and two copies of it. For distances $4,6,9,11$ the three translates of $[0,5]$ by $0,d,2d$ have union of sizes $14,18,18,15$, respectively. Negating the step preserves the size. Eleven more coefficients suffice to cover the group. Thus the signed sums of these eighteen terms cover it as well. The remaining six free signs give at least $2^6/2=32$ opposite pairs.
+
+Otherwise $20\le t\le24$. For $t=24$ balanced signs suffice. For $t=23$ fix the last sign positive. The numbers $23-2j$ for $0\le j\le23$ give every nonzero residue once. Neither endpoint can cancel the last coefficient modulo five. Hence there are at least $\binom{23}1=23$ pairs. For $20\le t\le22$ one coefficient different from one has distance at least six. Restrict the number of selected ones to $2,\ldots,t-2$. Adding that step gives at least $\min(25,t+3)$ subset sums and the other $23-t$ terms complete the group. Fix the non-one terms of a representation of half the total. There are at least $\binom t2$ ways to select the ones and no two choices are complementary.
+
+Conversely take twenty-three ones and $-4$. With last sign positive the sums $19-2j$ have just one multiple of $25$, at $j=22$, giving $23$ pairs and no higher contribution. This proves the table. Integer abscissas suffice throughout. For even $n$ take $n-1$ ones and $91$, since $[4]P=(91,4)$ modulo $125$ and the abscissa is unramified. For odd $n$ take all ones.
+\end{ex}
+
+\subsection{The optimal absolute count with repetitions}
+\begin{prop}\label{absolute}
+Fix $n\ge3$ and $l$. Allow repeated abscissas, varying the good prime $p>3$, short equation and integer inputs with finite valuation. With $s=n-l$ the maximum of $R$ is
+\[
+ \begin{cases}
+ 1&s=0,\\
+ 0&s=1,\\
+ 2^{s-1}&s\ge2\text{ even},\\
+ (2^s-2)/3&s\ge3\text{ odd}.
+ \end{cases}
+\]
+In every positive case this maximum and equality in \eqref{V2} can occur simultaneously.
+\end{prop}
+\begin{proof}
+The first two cases follow as in Corollary~\ref{sharp}. At $s\ge2$ fixing all but one sign gives the even bound. Given one representation, orient the nonbranch points $P_i$ accordingly. Flipping a subset preserves the sum precisely when that subset of the nonzero elements $u_i=2P_i$ sums to zero. Also $\sum u_i=0$. If two of these elements are distinct up to sign, their four subset sums are distinct, giving at most $2^{s-2}$ choices, within the stated odd bound.
+
+Otherwise $u_i=\pm u$. For odd $s$ the order $d$ of $u$ divides a nonzero odd integer, so $d$ is odd and at least three. The flip condition is equivalent to the remaining signed sum of the $u_i$ being zero, since doubling is injective on $\langle u\rangle$. We count sums of $s$ signs equal to odd multiples of $d$. The binomial counts decrease with absolute value, so the maximum occurs for $d=3$. The roots of unity filter gives $(2^s+2(-1)^s)/3$ there.
+
+Use $y^2=x^3-x$ with $p=7$ for even $s$ and $p=11$ for odd $s\ge3$. The groups have orders eight and twelve and full rational two-torsion. Take repeated copies of a point of order four or three, respectively. In the even case exactly half the sums are zero, since flipping the first sign interchanges the two possible sums. For $l>0$ add the sum of the chosen branch points to one nonbranch point. Its contribution cancels the branch sum for either sign. For $s=0$ use pairs and, if needed, a triple as in Corollary~\ref{sharp}. For $l>0$ apply Theorem~\ref{mult}. For $l=0$ use the prime-to-$p$ torsion lift, vary one abscissa by $p$, and approximate the abscissas by integers modulo $p^2$. The active sums then all have depth one by \eqref{pair}.
+\end{proof}
+
+
+
+\subsection{What the valuation counts over the valuation ring}
+There is also a scheme-theoretic answer to the counting question. In the homogeneous resultant setting, Chardin \cite[Proposition~3]{chardin} and Ghidelli \cite[Theorem~3.3 and Remark~3.4]{ghidelli} relate the order of a resultant to the degree of a zero-dimensional intersection under their regularity hypotheses. The following direct calculation identifies the relevant determinant in our setting. It also distinguishes the length over the valuation ring from the length of the special fibre.
+
+For fixed integral inputs put $D_i=x^{-1}(x_i)$ on $E$ over $\OO$. Write $D=\prod_{\OO}D_i$, let $\mu:D\to E$ be addition, and put
+\[
+  Z=\mu^{-1}(O),\qquad C=\Gamma(Z,\mathcal O_Z).
+\]
+Each $D_i$ is finite free of rank two, by the monic ordinate equation. The scheme $Z$ remembers the individual points, without taking the quotient by simultaneous negation.
+
+\begin{thm}[Length of the scheme of representations]\label{length}
+If $S_n(\mathbf x)\ne0$, then
+\[
+ 2V_n=\operatorname{length}_{\OO}C
+     =\sum_{j\ge1}\dim_k(\pi^{j-1}C/\pi^j C),\qquad
+ \dim_k(C/\pi C)=R_{\rm g}\,c_l(k),
+\]
+where
+\[
+ c_l(k)=\dim_k k[t_1,\ldots,t_l]/(t_1^2,\ldots,t_l^2,t_1+\cdots+t_l),\qquad c_0(k)=1 .
+\]
+For $l=0,1,2$ in all characteristics, and for every $l$ in residue characteristic two, one has $V_n=m$ if and only if $\pi C=0$.
+\end{thm}
+\begin{proof}
+The pullback of the ideal of $O$ is invertible as a line bundle on the finite semilocal scheme $D$, hence free of rank one. In a trivialisation the map to $\mathcal O_D$ is multiplication by an element $u$ of the finite free algebra of $D$. Its cokernel is $C$. After extending the fraction field to split all ordinate quadratics the determinant is the product of the values of $u$ at geometric points with their algebra lengths. Indeed each local factor has a composition series with scalar action on the simple quotients. These multiplicities count both signs even at coincident roots. At each integral section the order of $u$ is the depth of the sum, by the definition of the ideal of $O$. Hence the determinant has order $2V_n$ by \eqref{dep}, and is nonzero. Smith normal form gives the asserted length and the filtration formula.
+
+Pass to $\bar k$ in the special fibre. Over each solution, nonbranch inputs give reduced points, while a branch gives the length-two algebra with local parameter $t_i$ satisfying $t_i^2=0$. Translation identifies the sum equation with formal addition of these parameters. In the truncated algebra the equation has form $\sum_i t_i u_i$ with each $u_i$ a unit of constant term one. Replacing $t_i$ by $t_i u_i$ preserves the square relations and induces the identity modulo the square of the maximal ideal, hence is an automorphism. This gives $c_l(k)$ independently at each solution.
+
+For $l>0$ eliminate the last variable. Its square imposes no extra condition for $l=1,2$ or in characteristic two, giving $c_l(k)=2^{l-1}$ there. Thus the first term of the length sum is exactly $2m$ in all the cases claimed. The higher terms vanish precisely when $\pi C=0$.
+\end{proof}
+
+For instance $c_3(k)=3$ in odd characteristic, since eliminating $t_3$ also kills $t_1t_2$. In odd characteristic, for $l=3$ and $R_{\rm g}>0$ the first term therefore gives only $3R_{\rm g}$, whereas the sharp lower bound for the total length is $4R_{\rm g}$. Even at equality there must be higher layers. This explains why a bound using only the scheme degree modulo $\pi$ loses information.
+
+The determinant argument works with a smooth separated commutative group scheme of relative dimension one over $\OO$, finite free input schemes mapping to the group and an arbitrary target section. Provided the generic sum avoids the target, the determinant order again equals the length of its inverse image and is at least the geometric solution count in the special fibre. The factor two here comes from the particular signed product defining $S_n$. Such a conclusion for an unrelated polynomial would require an additional relation to the incidence scheme.
+
+
+\section{Checks and scope}
+The proofs above are independent of enumeration. We record reproducible checks to clarify which parts have been tested.
+\begin{itemize}
+\item Integer Sylvester determinants and direct group counts give 27 equalities and 10 strict cases of \eqref{V2} through $n=7$, including both examples in \cite{t4}. Direct enumeration of leading squares and a separate computation by ranks in \eqref{convolution} agree in 51 cases, representing 6\,298\,523 ordered tuples. For the first moment, 416 finite character-sum tails agree with direct shell convolutions in two models of the filtration. Equation~\eqref{one} agrees with the count from \eqref{allmeans} on the 318 representatives through 43. Direct convolutions on 84 group types check the group factors through arity eight. For $p=3,5,7,11$ the predicted ternary tails agree with direct congruences at 19 levels in all. The polynomial identities of Example~\ref{five} also admit direct symbolic checks with nominal degrees.
+\item Over the 168 odd prime fields through 1009, a weighted sweep of 77\,478 representatives gave all predicted residual pairs. Through 251 the ternary output computation checked 188\,728\,660 ordered input pairs. A second implementation through 43 tested 10\,909\,818 triples. Over fields of sizes $9,25,27,49,81,121,125$, a further 4\,493\,181 pairs gave the predicted residual types.
+\item Modulo nine the 486 nonsingular completed-square equations and all 1\,296 isometries yield seven types. At the first ordinary lifting step 268\,946 coefficient lifts in 362 families through $p=37$ gave 9\,290 instances of $j=2$ and the predicted proportion $1/p$ within every family.
+\item At $e=p-1$ we took $\pi^e=\pm p$, $p=3,5$, and $P=(0,1)$ on $y^2=x^3+A_2x^2+A_4x+1$. The initial coefficient pairs were $(1,1)$ and $(1,0)$ respectively. All $p^p$ choices of the next $p$ digits of $A_2$ for each sign were tested using the division polynomials at $p,p^2$. At both indices the neighbouring division polynomials were units, so the valuations of the indexed polynomials give the depths by the multiplication formula. The counts for $h=1,\ldots,2p$ were $\min(p,h)$ for the positive sign and $h$ for the negative sign.
+\item The finite modules in Theorem~\ref{edge} at $p=3$, $f=1,2$, $a=1,2,3$ and $1\le h\le8$ gave 279 orbits across 48 tests. Enumeration by elementary transformations was certified independently by comparing each component to the fibre of the set of all filtered endomorphism images. Some parameters test abstract modules beyond the Hasse bound.
+\item For Proposition~\ref{cut}, direct evaluations on $381$ supersingular models with $\pi^e=p$ checked $3\,870$ quartic and $2\,622$ ternary scores. These cover $r<e\le p-1$ for $p=5,7,11,13,17,19$ at $f=1$ and $p=5,7$ at $f=2$. The checks concern the values realising the cutoffs, independently of the isometry arguments.
+\item A calculation using the images of filtered endomorphisms checked $15\,069$ class sizes at $743$ levels in $33$ abstract models. The differential in Proposition~\ref{uniform} was also computed over dual numbers for $506$ ordinary representatives in $14$ finite fields, $140$ of them with $a\ge2$.
+\item Over the field of three elements we tested the exceptional reconstructions of Section~9 in filtered groups of order $27$. The comparisons comprised $6\,001\,128$ capped ternary values across three branch discs and $556\,920$ capped quartic values in a single disc. These are tests of the abstract group arguments.
+\item The two calculations \eqref{allmeans} and \eqref{secondmean} agree in $1\,632$ exact rational comparisons for $n=3,\ldots,8$ on $272$ different triples $(q,|t|,|H|)$. Direct nominal resultants on $24$ models gave $2\,340$ interval checks for capped quartic means. Among the $1\,002$ checks with active labels, the two bounds coincided in $756$ cases.
+\item For Theorem~\ref{mult} direct addition over quadratic extensions and univariate resultants agree at $259\,416$ section points on $80$ equations in characteristics $3,5,7$, including $45\,115$ roots requiring nonrational points. In residue characteristic two, $1\,508$ exact determinants represent $25\,184$ ordered first-digit choices with prescribed higher digits. For Example~\ref{ex24} a separate convolution modulo $25$ gives the same minimum of $J_2$ over all $20\,475$ multisets at $n=24$.
+\item For Theorem~\ref{length} we use distinct residual abscissas at $p=5,7,11,13$. Collinearity on three fibres cuts out the sum condition there. On the basis of square-free ordinate monomials we compute the elementary divisor orders of the corresponding eight by eight matrix by elimination modulo $p^{16}$, checking that all pivots have order below $16$. All $64\,430$ nonzero cases agree with both length formulas. In $5\,458$ cases the length is positive.
+\end{itemize}
+\subsection{Formal statements and limitations}
+The public theorem \texttt{V2.representationBound} spells out the finite set of ordered affine point tuples. Write $b=2^{\max(1,l)}R$. The declaration \texttt{V2.necessaryDivisor} proves
+\[
+       p^{\lceil b/4\rceil}\mid |S_n(\mathbf x)| .
+\]
+The divisibility statement also holds at an exact zero. If $l<n$ and a representation exists, simultaneous negation gives a distinct one. Thus $l=4<n$ forces $p^8$ to divide the evaluation, as verified in \texttt{V2.fourBranches}. For example, when $p=5$ this necessary divisor is $390625$. At valuation one and $l<n$ any existing representation is unique up to simultaneous negation.
+
+
+The prime-field inequality \eqref{V2} for all $n\ge3$, $p>3$, good short integral equations, integral abscissas and nonzero values is formalised in Lean 4.35.0. The theorem \texttt{V2Final.explicit} uses the actual point count and includes the first slot in the branch count. It extends the proof for the original constant in \cite{t4}, using the second argument of Section~2. The separate module \texttt{Counts} proves the finite tuple counts used in Theorem~\ref{global}. The module \texttt{ThreeCharts} verifies algebraic steps for the exceptional field of three elements, starting from the indicated relations on filtered groups. Eight further Lean modules check individual algebraic and combinatorial steps, including sign lifting, the torsion shear, arithmetic decoding in \eqref{one} and the sharp bound conditional on the active-label decomposition. The module \texttt{FirstLayer} checks the characteristic-two cancellation and counting steps. The file \texttt{Solution.lean} adds the integral divisibility statement and a consequence for four branches. The full divisor identity over local fields, the deformation and recognition arguments, the measure-theoretic steps of Section~10 and the geometric and extremal results of Section~11 are outside this formal verification. We leave the classification of which individual truncated isometries extend, and uniform optimal levels for general larger ramification, as separate questions.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{3.5pt plus .3pt}
+\bibitem{aby} A. Akbary, J. Bleaney and S. Yazdani,
+\href{https://arxiv.org/abs/1408.6623}{On symmetries of elliptic nets and valuations of net polynomials}, arXiv:1408.6623.
+\bibitem{au} H. L. E. Au-Yeung,
+\href{https://doi.org/10.4153/S2976859426100058}{Explicit valuation of elliptic nets for elliptic curves with complex multiplication}, Canadian Mathematical Communications 1 (2026), e6.
+\bibitem{bh} M. Bhargava, \href{https://doi.org/10.1006/jnth.1998.2220}{Generalized factorials and fixed divisors over subsets of a Dedekind domain}, J. Number Theory 72 (1998), 67--75.
+\bibitem{bgr} V. M. Buchstaber, I. Yu. Gaiur and V. N. Rubtsov, \href{https://doi.org/10.4213/im9691e}{Algebraic 2-valued group structures on $\mathbb P^1$, Kontsevich-type polynomials, and multiplication formulas. I}, Izv. Math. 90 (2026), 34--69.
+\bibitem{bc} F. Barroero, L. Capuano, L. Mérai, A. Ostafe and M. Sha,
+\href{https://arxiv.org/abs/2008.00389}{Multiplicative and linear dependence in finite fields and on elliptic curves modulo primes}, arXiv:2008.00389.
+\bibitem{bvg} V. M. Buchstaber, A. P. Veselov and A. A. Gaifullin,
+\href{https://www.mathnet.ru/eng/rm/v77/i4/p91}{Classification of involutive commutative two-valued groups},
+Russian Math. Surveys 77 (2022), 651--727.
+\bibitem{bek} T. Brysiewicz, H. Eble and L. Kühne, \href{https://doi.org/10.1007/s00454-023-00557-2}{Computing characteristic polynomials of hyperplane arrangements with symmetries}, Discrete Comput. Geom. 70 (2023), 1356--1377.
+\bibitem{cf} A. Chalcraft and M. Fryers,
+\href{https://arxiv.org/abs/0806.0409}{Kummer structures}, arXiv:0806.0409.
+\bibitem{chardin} M. Chardin, \href{https://webusers.imj-prg.fr/~marc.chardin/publications/textes/06.MEGA92.pdf}{The resultant via a Koszul complex}, in Computational Algebraic Geometry, Progr. Math. 109 (1993), 29--39.
+\bibitem{conrad} B. Conrad, \href{https://virtualmath1.stanford.edu/~conrad/248BPage/handouts/modularcurves.pdf}{Modular curves}, course notes, discussion of Weierstrass models, p.~43.
+\bibitem{ckw} R. A. Cowan, D. J. Katz and L. M. White, \href{https://arxiv.org/abs/1506.07869}{A new generating function for calculating the Igusa local zeta function}, arXiv:1506.07869.
+\bibitem{dw} C. David and T. Weston,
+\href{https://arxiv.org/abs/math/0701882}{Local torsion on elliptic curves and the deformation theory of Galois representations}, arXiv:math/0701882.
+\bibitem{diem} C. Diem, \href{https://doi.org/10.1112/S0010437X10005075}{On the discrete logarithm problem in elliptic curves},
+Compositio Math. 147 (2011), 75--104.
+\bibitem{efk} P. Etingof, E. Frenkel and D. Kazhdan, \href{https://doi.org/10.1007/s00039-022-00603-w}{Analytic Langlands correspondence for $PGL(2)$ on $\mathbb P^1$ with parabolic structures over local fields}, Geom. Funct. Anal. 32 (2022).
+\bibitem{ev} S. Evrard, \href{https://doi.org/10.1016/j.jalgebra.2012.09.013}{Bhargava's factorials in several variables}, J. Algebra 372 (2012), 134--148.
+\bibitem{fs} R. R. Farashahi and I. E. Shparlinski,
+\href{https://arxiv.org/abs/1003.3000}{On group structures realized by elliptic curves over a fixed finite field}, arXiv:1003.3000.
+\bibitem{ghidelli} L. Ghidelli, \href{https://arxiv.org/abs/1912.04047}{Multigraded Koszul complexes, filter-regular sequences and lower bounds for the multiplicity of the resultant}, arXiv:1912.04047.
+\bibitem{katz} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/serretatelocmod.pdf}{Serre--Tate local moduli}, Lecture Notes in Math. 868 (1981), 138--202.
+\bibitem{kon} M. Kontsevich, \href{https://arxiv.org/abs/math/0702206}{Notes on motives in finite characteristic}, arXiv:math/0702206.
+\bibitem{ky} M. Kosters and S. L. Yeo,
+\href{https://arxiv.org/abs/1503.08001}{Notes on summation polynomials}, arXiv:1503.08001.
+\bibitem{len} H. W. Lenstra, Jr.,
+\href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1996c/art.pdf}{Complex multiplication structure of elliptic curves}, J. Number Theory 56 (1996), 227--241.
+\bibitem{pagano} C. Pagano, \href{https://arxiv.org/abs/1810.09975}{Jump sets in local fields}, arXiv:1810.09975.
+\bibitem{saito} T. Saito, S. Yokoyama, T. Kobayashi and G. Yamamoto,
+\href{https://catalog.lib.kyushu-u.ac.jp/opac_download_md/19584/JMI2011A-9.pdf}{Some relations between Semaev's summation polynomials and Stange's elliptic nets}, J. Math-for-Industry 3A (2011), 89--92.
+\bibitem{sem} I. Semaev,
+\href{https://eprint.iacr.org/2004/031}{Summation polynomials and the discrete logarithm problem on elliptic curves}, IACR ePrint 2004/031.
+\bibitem{sil} J. H. Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{sil2} J. H. Silverman,
+\href{https://doi.org/10.1007/978-1-4612-0851-8}{Advanced Topics in the Arithmetic of Elliptic Curves}, Springer, 1994.
+\bibitem{sj} D. Sulmone and Jarvis,
+\href{https://hexagonmath.org/pdf/2612.00647v1}{Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction}, Hexagon 2612.00647v1, 5 December 2026.
+\bibitem{hensel} The Stacks Project authors, \href{https://stacks.math.columbia.edu/tag/04GK}{Tag 04GK}.
+\bibitem{tate} J. Tate, \href{https://www.math.purdue.edu/~tongliu/teaching/598/p-divisible.pdf}{$p$-divisible groups}, Proc. Conf. Local Fields, Driebergen, Springer, 1967, 158--183.
+\bibitem{water} W. C. Waterhouse, \href{https://www.numdam.org/article/ASENS_1969_4_2_4_521_0.pdf}{Abelian varieties over finite fields}, Ann. Sci. École Norm. Sup. (4) 2 (1969), 521--560.
+\bibitem{t4} O. Ziakun, \href{https://github.com/Ziakun/t4-semaev-lean/blob/6fba42259c9d6b21fa5ad9deffef5dbfd7de7acd/docs/T4Paper.tex}{Counting zero sums on elliptic curves by valuations of Semaev polynomials}, T4, 12 December 2026. Theorem~1, (1).
+\end{thebibliography}
+\end{document}

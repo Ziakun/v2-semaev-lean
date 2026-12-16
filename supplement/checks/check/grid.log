@@ -1,0 +1,20 @@
+3 {'R_zero': 4809, 'equality': 537, 'exact_zero': 702, 'leading_layer': 354, 'models': 18, 'multisets': 828, 'ordered': 6318, 'strict': 270}
+5 {'R_zero': 68248, 'equality': 4549, 'exact_zero': 2796, 'leading_layer': 2656, 'models': 20, 'multisets': 4620, 'ordered': 77500, 'strict': 1907}
+7 {'R_zero': 759966, 'equality': 41292, 'exact_zero': 9508, 'leading_layer': 19968, 'models': 42, 'multisets': 31752, 'ordered': 821142, 'strict': 10376}
+11 {'R_zero': 18643532, 'equality': 666916, 'exact_zero': 60931, 'leading_layer': 235762, 'models': 110, 'multisets': 471900, 'ordered': 19472530, 'strict': 101151}
+n,k (3, 0) {'equality': 5618, 'multisets': 28564, 'strict': 428}
+n,k (3, 1) {'equality': 1488, 'multisets': 5381, 'strict': 195}
+n,k (3, 2) {'multisets': 1598}
+n,k (3, 3) {'equality': 114, 'multisets': 325}
+n,k (4, 0) {'equality': 44212, 'multisets': 91581, 'strict': 4720}
+n,k (4, 1) {'equality': 13712, 'multisets': 19236, 'strict': 1896}
+n,k (4, 2) {'equality': 2472, 'multisets': 7169, 'strict': 108}
+n,k (4, 3) {'multisets': 2174}
+n,k (4, 4) {'multisets': 440}
+n,k (5, 0) {'equality': 462438, 'multisets': 256876, 'strict': 50842}
+n,k (5, 1) {'equality': 143600, 'multisets': 57771, 'strict': 13755}
+n,k (5, 2) {'equality': 19840, 'multisets': 24960, 'strict': 38550}
+n,k (5, 3) {'equality': 18700, 'multisets': 9553, 'strict': 3170}
+n,k (5, 4) {'multisets': 2894}
+n,k (5, 5) {'equality': 1100, 'multisets': 578, 'strict': 40}
+PASS {'R_zero': 19476555, 'equality': 713294, 'exact_zero': 73937, 'leading_layer': 258740, 'models': 190, 'multisets': 509100, 'ordered': 20377490, 'strict': 113704}

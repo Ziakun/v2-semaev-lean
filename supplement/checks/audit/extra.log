@@ -1,0 +1,32 @@
+F 5 kernel dimensions: 40 OK
+F 25 kernel dimensions: 1200 OK
+F 125 kernel dimensions: 31000 OK
+F 7 kernel dimensions: 84 OK
+F 49 kernel dimensions: 4704 OK
+F 11 kernel dimensions: 220 OK
+F 121 kernel dimensions: 29040 OK
+F 13 kernel dimensions: 312 OK
+F 17 kernel dimensions: 544 OK
+rank counts 67144
+q 3 l 6561 normalized main sum 1.25797875332223 periodic approximation 1.25863454906865
+q 3 l 19683 normalized main sum 1.61187044501158 periodic approximation 1.61193534916009
+q 3 l 43046721 normalized main sum 1.25863444909783 periodic approximation 1.25863454906865
+q 3 l 129140163 normalized main sum 1.61193533926698 periodic approximation 1.61193534916009
+q 3 l 282429536481 normalized main sum 1.25863454905342 periodic approximation 1.25863454906865
+q 3 l 847288609443 normalized main sum 1.61193534915858 periodic approximation 1.61193534916009
+first harmonic modulus 0.1322024264899640044 quadrature difference 3.32e-67
+q 5 l 390625 normalized main sum 0.644107601323787 periodic approximation 0.644108009054032
+q 5 l 1953125 normalized main sum 1.23430680326197 periodic approximation 1.23430832663415
+q 5 l 152587890625 normalized main sum 0.644108009052988 periodic approximation 0.644108009054032
+q 5 l 762939453125 normalized main sum 1.23430832663025 periodic approximation 1.23430832663415
+q 5 l 59604644775390625 normalized main sum 0.644108009054032 periodic approximation 0.644108009054032
+q 5 l 298023223876953125 normalized main sum 1.23430832663415 periodic approximation 1.23430832663415
+first harmonic modulus 0.2386027974598450896 quadrature difference 4.2e-67
+q 7 l 5764801 normalized main sum 0.629985454193945 periodic approximation 0.629985466040613
+q 7 l 40353607 normalized main sum 0.756909292649038 periodic approximation 0.75690938603078
+q 7 l 33232930569601 normalized main sum 0.629985466040611 periodic approximation 0.629985466040613
+q 7 l 232630513987207 normalized main sum 0.756909386030764 periodic approximation 0.75690938603078
+q 7 l 191581231380566414401 normalized main sum 0.629985466040613 periodic approximation 0.629985466040613
+q 7 l 1341068619663964900807 normalized main sum 0.75690938603078 periodic approximation 0.75690938603078
+first harmonic modulus 0.2703764891629911348 quadrature difference 1.21e-66
+OK

@@ -1,0 +1,41 @@
+Nominal Sylvester determinants and linear factor: OK
+Exact division in ZZ[c,d][s], remainder = 0
+  coeff s^0: -5*d**6
+  coeff s^1: -60*R*d**5
+  coeff s^2: -144*R**2*d**4 - 62*d**5
+  coeff s^3: -240*R*d**4
+  coeff s^4: 105*d**4
+  coeff s^5: 1080*R*d**3
+  coeff s^6: 2160*R**2*d**2 + 300*d**3
+  coeff s^7: 1728*R**3*d + 1104*R*d**2
+  coeff s^8: 1440*R**2*d + 125*d**2
+  coeff s^9: 420*R*d
+  coeff s^10: 50*d
+  coeff s^11: 0
+  coeff s^12: -1
+13 coefficient comparisons, congruence modulo (5s,s^4): OK
+p=5 a=0 first jet: -136*s**4 + 64*s**3 - 24*s**2 + 9*s cycle minus s: -1308240*s**4 + 57600*s**3 - 2160*s**2 + 80*s
+p=5, t^3=5, precision 36
+  a= 0 R= (244140624, 0, 0) roots= []
+    u mod 5 = 1 capped determinants [36, 7, 7, 10]
+    u mod 5 = 2 capped determinants [36, 7, 7, 10]
+    u mod 5 = 3 capped determinants [36, 7, 7, 10]
+    u mod 5 = 4 capped determinants [36, 7, 7, 10]
+  a= 2 R= (207884809, 32396899, 0) roots= [2, 3]
+    u mod 5 = 1 capped determinants [36, 7, 7, 10]
+    lifted x= (150428924, 217279461, 119939924) y= (100534559, 43254437, 179709840)
+    u mod 5 = 2 capped determinants [36, 36, 36, 36]
+    lifted x= (100534559, 43254437, 179709840) y= (150428924, 217279461, 119939924)
+    u mod 5 = 3 capped determinants [36, 36, 36, 36]
+    u mod 5 = 4 capped determinants [36, 7, 7, 10]
+  exact determinants [(-42663875, -9595375, 19230950), (-1817404160875, -3666942969250, 4144544468125)]
+  depths [8, 9]
+p=3, t^2=3, S4(s,s,s,0) at s=t,t^2
+  c= (0, 0) exact determinants [(1296, 0), (46656, 0)] depths [8, 12]
+  c= (0, -1) exact determinants [(0, 0), (81648, 46656)] depths [inf, 12]
+  c= (0, 0) possible targets mod t^6, r=1,2: [(0, 9), (0, 18)] [(0, 0)]
+  c= (0, -1) possible targets mod t^6, r=1,2: [(0, 0), (0, 18)] [(0, 0)]
+  p=3 h=8 c= (0, 0) tested 78732 common exits 0
+  p=3 h=8 c= (0, -1) tested 78732 common exits 486
+    witness s,r,z= ((0, 1), (3, 1), (9, 3)) direct determinant depths [8, 8]
+OK

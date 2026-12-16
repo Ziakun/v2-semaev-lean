@@ -1,0 +1,30 @@
+Prediction: strict iff the sum of centred first digits vanishes.
+Exact zero evaluations are counted as strict and listed separately.
+q n k distinct_R cases direct_evaluations weight strict exactZeros uncentredErrors
+q 2 good residue models scanned 16 parameter triples 8
+2 3 1 1 4 8 8 4 0 4
+2 4 2 1 4 12 16 8 0 0
+2 4 4 1 4 20 64 32 16 0
+2 5 1 1 4 8 8 4 0 4
+2 5 3 1 4 16 32 16 0 16
+2 6 4 1 4 20 64 32 0 0
+2 6 6 1 4 28 256 128 64 0
+2 7 5 1 4 24 128 64 0 64
+total q 2 : 32 136 576 288 80 88
+q 4 good residue models scanned 768 parameter triples 14
+4 3 1 1 4 16 16 4 0 4
+4 4 1 1 4 16 16 4 0 4
+4 4 2 1 4 40 64 16 0 0
+4 4 4 1 4 140 1024 256 80 0
+4 5 1 4 16 64 64 16 0 16
+4 5 2 1 4 40 64 16 0 0
+4 5 3 1 4 80 256 64 0 64
+4 6 4 1 4 140 1024 256 0 0
+4 6 6 1 4 336 16384 4096 1088 0
+4 7 4 1 4 140 1024 256 0 0
+4 7 5 1 4 224 4096 1024 0 1024
+total q 4 : 56 1236 24032 6008 1168 1112
+Shifted centre example y^2+xy+y=x^3+x^2: Q=(-1,0), S3(0,0,1)=-2, S3(0,0,3)=-4
+No order-two lift y^2+xy=x^3+3: x(Q)=2 mod 4, S3(1,1,0)=-26, S3(1,1,2)=-60
+additional ramified q=2 e=2 : 32 136 576 288 80 88
+PASS

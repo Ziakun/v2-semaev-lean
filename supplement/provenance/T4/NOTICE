@@ -1,0 +1,66 @@
+T4 formal supplement
+====================
+
+The files in this directory are distributed under the Apache License,
+Version 2.0. See LICENSE and the original third-party notices and licenses
+under provenance/. This notice covers the formal code only.
+
+T4Complete.lean adapts parts of elliptic-interval-sums by Diana Sulmone
+(Copyright 2026 Diana Sulmone), chiefly the arguments for collisions,
+the factorial tail, the final theorem, and the characteristic-zero
+and prime-counting parts of the dyadic estimate. Adaptations are marked
+within the file. The source of the local bound, the use of valuations
+in the dyadic count, and the resulting base-four theorems are collected
+in the same compilation unit. T4Audit.lean inspects these results.
+
+Exact upstream revisions of the bundled Lean prerequisites
+-----------------------------------------------------------
+
+elliptic_interval_sums
+  https://github.com/sulmone/ai-research
+  a2a8dcb2e7e766afcc05254f09f30c3accc4f4e9
+  61 files from elliptic-interval-sums/code, including two IEANTN
+  modules and Submission.CubefreeBurgess. See provenance/main/.
+
+ccdn
+  https://github.com/jasondavies/ccdn-dimension-growth
+  70b1c222cafbfd1631b8656b51a3f516b8768015
+  162 files, including ArithmeticHeights and Mertens. The nested
+  acknowledgments and source metadata are under provenance/ccdn/.
+
+tauceti_compat
+  https://github.com/AxiomMath/LeanEval-solutions
+  0d9be0a3aaad5d3c5479e7ea883224f9e040e07c
+  461 files from stacks/LeanEval/RamanujanPetersson/TauCeti. This is the
+  Lean 4.35.0 compatibility snapshot described in provenance/main/NOTICE.
+  The corresponding licenses are under provenance/axiommath-compat/
+  and provenance/tauceti-published/. Four additional local adapters
+  under integration/TauCeti/ re-export the corresponding LeanEval modules.
+
+burgess
+  https://github.com/SkidanovAlex/leaneval-deepseek
+  896822d055dbaee35de1ca04cf46c2bf203000c9
+  135 files from linnik/Submission. See provenance/burgess-upstream/.
+
+Changes to the bundled dependencies
+------------------------------------
+
+The snapshot is a selected import closure with local path configuration.
+provenance/sources.tsv gives the source path within each upstream repository,
+the path in the local integration directory, and SHA-256 digests before
+and after adaptation. Two upstream files were modified.
+
+* integration/EllipticCoverage/M1CleanTransfer/WordTransfer.lean
+  Explicit implicit binders for xCoord were added to two lemmas under
+  autoImplicit=false. See provenance/patches/word_transfer_explicit_xcoord.patch.
+
+* integration/Submission/Commons/NumberTheory/DirichletCharacter/
+  irreducible_power_reduction.lean
+  A local compatibility lemma and a changed invocation account for an
+  AdjoinRoot API difference. See provenance/patches/burgess_adjoinroot_api.patch.
+  This is a separate implementation of the compatibility change described
+  in the upstream NOTICE.
+
+The two patches have already been applied. The original notices are retained
+verbatim as records of their upstream distributions. References there to
+files outside the selected module closure describe those distributions.

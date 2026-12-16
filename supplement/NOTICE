@@ -1,0 +1,27 @@
+V2 Semaev formal supplement
+Copyright 2026 Oleg Ziakun
+
+The code is distributed under Apache-2.0. The manuscript in docs/ is
+a separate work by Oleg Ziakun. No additional manuscript licence is
+granted by the code licence.
+
+T4Local.lean selects four excerpts from the T4 source tree at commit
+532d4233164158692e718aed01cecd6554fdef5f. One letI is written as let. Its header, imports and
+namespace closures have been adapted. V2Sharp.lean develops the argument
+in T4.Geometric.valuation_bound_at. The 46 bundled prerequisite modules
+are unchanged. See provenance/extract.json and provenance/selected_sources.tsv.
+The original T4 notices refer to its larger distribution. Components not
+listed in the V2 source inventory are not bundled prerequisites here.
+
+Included material from elliptic-interval-sums
+Copyright 2026 Diana Sulmone
+https://github.com/sulmone/ai-research
+a2a8dcb2e7e766afcc05254f09f30c3accc4f4e9
+Includes EllipticCoverage and the source material for the first two excerpts.
+
+Tau Ceti compatibility sources from LeanEval-solutions
+https://github.com/AxiomMath/LeanEval-solutions
+0d9be0a3aaad5d3c5479e7ea883224f9e040e07c
+
+See LICENSE, provenance/T4/NOTICE and the original notices and licences
+in provenance/T4/provenance/. Lean and Mathlib are external dependencies.

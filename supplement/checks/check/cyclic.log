@@ -1,0 +1,25 @@
+model and lifts OK
+p n multisets J1 minJ2 minV 3 3 10 1 0 1
+p n multisets J1 minJ2 minV 3 4 15 3 0 3
+p n multisets J1 minJ2 minV 3 5 21 5 0 5
+p n multisets J1 minJ2 minV 3 6 28 11 0 11
+p n multisets J1 minJ2 minV 3 7 36 21 0 21
+p n multisets J1 minJ2 minV 3 8 45 43 1 44
+p n multisets J1 minJ2 minV 3 9 55 85 1 86
+p n multisets J1 minJ2 minV 5 20 10626 107883 0 107883
+p n multisets J1 minJ2 minV 5 21 12650 204820 0 204820
+p n multisets J1 minJ2 minV 5 22 14950 427351 1 427352
+p n multisets J1 minJ2 minV 5 23 17550 826045 0 826045
+p n multisets J1 minJ2 minV 5 24 20475 1698458 23 1698481
+p n multisets J1 minJ2 minV 5 25 23751 3321891 1 3321892
+C1 x C3 zero-sum multisets 18
+C1 x C4 zero-sum multisets 54
+C1 x C5 zero-sum multisets 142
+C1 x C6 zero-sum multisets 334
+C1 x C7 zero-sum multisets 714
+C1 x C9 zero-sum multisets 2703
+C2 x C2 zero-sum multisets 54
+C2 x C4 zero-sum multisets 1429
+C3 x C3 zero-sum multisets 2709
+sharpness models OK
+PASS

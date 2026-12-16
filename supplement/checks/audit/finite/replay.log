@@ -1,0 +1,13 @@
+counts.csv OK
+pairs.csv OK
+permutations.csv OK
+finite.log OK
+nine.csv OK
+small.log OK
+formula.csv OK
+threes.csv OK
+crosscheck.log OK
+extensions.csv OK
+extension_permutations.csv OK
+extensions.log OK
+All 12 files reproduced byte for byte. Finite checks only.
