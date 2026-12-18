@@ -20,6 +20,9 @@ polynomials over local fields* (V2) by **Oleg Ziakun**, dated 13 December
 
 [Read the paper (PDF)](docs/V2%20Paper.pdf) · [LaTeX source](docs/V2Paper.tex) · [Lean proofs](supplement/README.md) · [Finite checks](supplement/checks/README.md)
 
+- **Preprint** on [Hexagon (2612.02872v1)](https://hexagonmath.org/2612.02872v1)
+- **Lean proofs and finite checks** on [Zenodo (DOI 10.5281/zenodo.25372315)](https://doi.org/10.5281/zenodo.25372315)
+
 ## Three inputs, one yes-or-no question
 
 Take the curve $y^2=x^3-x$. Fix the first two inputs at 0 and 1.
